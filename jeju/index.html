@@ -121,6 +121,91 @@
   .notes ul{margin:0;padding-left:17px;}
   .notes li{font-size:13px;color:#39474d;margin-bottom:8px;}
   .notes li b{color:var(--ink);}
+
+  /* ===== 플랜B (잠수함 미탑승 · 우천 실내) ===== */
+  .planB{margin-top:40px;}
+  .pb-badge{
+    display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.16em;
+    color:#8a5a12;background:#fdf1dc;border:1px solid #f0dfc0;
+    padding:3px 9px;border-radius:999px;margin-bottom:8px;
+  }
+  .pb-alert{
+    margin:12px 0 0;background:#fff;border:1px solid var(--line);border-left:4px solid var(--coral);
+    border-radius:12px;padding:11px 13px;font-size:12.5px;color:#39474d;line-height:1.6;
+  }
+  .pb-alert b{color:var(--ink);}
+  .pb-sec{margin:26px 0 10px;font-size:15px;font-weight:800;letter-spacing:-.015em;}
+
+  .combos{display:grid;gap:11px;}
+  .combo{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:14px 14px 12px;box-shadow:0 3px 10px rgba(31,42,48,.05);
+  }
+  .combo .cname{
+    display:flex;align-items:center;gap:7px;margin:0;
+    font-size:13.5px;font-weight:800;color:var(--sea-deep);letter-spacing:-.01em;
+  }
+  .combo .cname .n{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    width:18px;height:18px;border-radius:50%;background:var(--sea);color:#fff;font-size:11px;
+  }
+  .combo ol{list-style:none;margin:9px 0 0;padding:0;}
+  .combo ol li{display:flex;gap:9px;padding:4px 0;font-size:12.5px;color:#39474d;line-height:1.45;}
+  .combo ol li .tm{
+    flex:0 0 42px;font-weight:800;color:var(--sea-deep);
+    font-variant-numeric:tabular-nums;font-size:12px;padding-top:1px;
+  }
+  .combo ol li .ds{flex:1;min-width:0;word-break:keep-all;}
+  .combo ol li .ds small{display:block;font-size:11.5px;color:var(--ink-soft);}
+  .combo .cost{
+    margin:10px 0 0;padding-top:9px;border-top:1px dashed var(--line);
+    font-size:12px;color:var(--won);font-weight:700;line-height:1.5;
+  }
+
+  .tabs{
+    display:flex;gap:6px;overflow-x:auto;margin:0 -16px 10px;padding:2px 16px 8px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{
+    flex:0 0 auto;font-family:inherit;font-size:12.5px;font-weight:700;
+    color:var(--ink-soft);background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:7px 12px;cursor:pointer;white-space:nowrap;
+  }
+  .tab.on{background:var(--sea);border-color:var(--sea);color:#fff;box-shadow:0 3px 8px rgba(14,116,144,.22);}
+  .pb-gsub{margin:0 0 8px;font-size:11.5px;font-weight:700;color:#8a9498;letter-spacing:.02em;}
+  .pb-gnote{
+    margin:10px 0 0;padding:10px 12px;background:#fdf6e9;border:1px solid #f0e2c8;
+    border-radius:12px;font-size:12px;color:#7a5c1e;line-height:1.55;
+  }
+
+  .spot{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:12px 13px;margin-bottom:9px;box-shadow:0 2px 6px rgba(31,42,48,.04);
+  }
+  .spot h4{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35;word-break:keep-all;}
+  .spot h4 .star{color:#e0a11b;margin-right:2px;}
+  .spot .chips{display:flex;flex-wrap:wrap;gap:4px;margin:7px 0 0;}
+  .spot .row{display:flex;gap:8px;margin:5px 0 0;font-size:12px;color:var(--ink-soft);line-height:1.5;}
+  .spot .row .lb{flex:0 0 30px;font-weight:800;color:#9aa3a6;font-size:10.5px;letter-spacing:.04em;padding-top:2px;}
+  .spot .row .vl{flex:1;min-width:0;word-break:keep-all;}
+  .spot .memo{margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;color:#2b3a41;line-height:1.55;word-break:keep-all;}
+  .tag.drive{background:#eef2f5;color:#47606b;}
+  .tag.free{background:#e8f5ee;color:#1f6b46;}
+  .tag.extra{background:#fff3dc;color:var(--won);}
+  .tag.na{background:#f1f0eb;color:#6b6f66;}
+  .tag.none{background:#f1f0eb;color:#6b6f66;}
+  .tag.warn{background:#fdeeea;color:#b0392a;}
+  .tag.star{background:#fdf3d9;color:#8a5a12;}
+
+  .pb-legend{margin:12px 0 0;font-size:11.5px;color:#8a9498;line-height:1.85;}
+  .pb-legend .tag{margin-right:3px;}
+  .pb-excl{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 15px;}
+  .pb-excl h3{margin:0 0 9px;font-size:14px;font-weight:800;letter-spacing:-.01em;}
+  .pb-excl ul{margin:0;padding-left:16px;}
+  .pb-excl li{font-size:12.5px;color:#5b6b73;margin-bottom:7px;line-height:1.55;word-break:keep-all;}
+  .pb-excl li b{color:var(--ink);}
+
   footer{text-align:center;font-size:11.5px;color:#9aa3a6;margin-top:32px;line-height:1.75;}
 
   .pin{
@@ -339,6 +424,69 @@
     </ul>
   </section>
 
+  <!-- ================= PLAN B ================= -->
+  <section class="planB" id="planb">
+    <span class="pb-badge">☔ PLAN B</span>
+    <h2 class="day-title">잠수함 미탑승 · 비 오는 날 실내활동</h2>
+    <p class="day-sum">면공장(10:00) → 중문별장(15:30). 잠수함 13:20편이 취소돼도 이 3시간 30분~4시간은 실내로 채울 수 있어요.</p>
+    <p class="stat"><span>12/6(일) 영업시간 확인</span><span>차 소요시간 = 중문별장까지</span><span>제주투어패스 48시간권 기준</span></p>
+
+    <p class="pb-alert">
+      <b>서귀포잠수함은 해상 기상에 바로 영향을 받아요.</b> 출항 여부는 <b>당일 오전 064-732-6060</b>으로 확인하고,
+      취소되면 아래 조합으로 바꾸면 15:30 커피 오마카세까지 시간이 딱 맞아요.
+      비가 와도 <b>면공장 바로 옆 아르떼뮤지엄</b>은 사실상 고정이고, 그 뒤를 어디서 채울지만 고르면 됩니다.
+    </p>
+
+    <h3 class="pb-sec">추천 조합 2가지</h3>
+    <div class="combos">
+      <div class="combo">
+        <p class="cname"><span class="n">1</span>비 오는 날 최적 · 이동 최소</p>
+        <ol>
+          <li><span class="tm">10:00</span><span class="ds">면공장 <small>아침 겸 점심 45분</small></span></li>
+          <li><span class="tm">11:00</span><span class="ds">아르떼뮤지엄 <small>도보 1~2분 · 12:20까지 · 투어패스 추가금 13,000원/인</small></span></li>
+          <li><span class="tm">12:20</span><span class="ds">점심 <small>애월·한림</small></span></li>
+          <li><span class="tm">13:30</span><span class="ds">제주항공우주박물관 <small>15:00까지 · 10,000원/인 · 중문별장 26분</small></span></li>
+          <li><span class="tm">15:30</span><span class="ds">중문별장 커피 오마카세 <small>정시 시작 · 15:20 입장</small></span></li>
+        </ol>
+        <p class="cost">추가 비용 2인 46,000원 (아르떼 26,000 + 항공우주 20,000)</p>
+      </div>
+      <div class="combo">
+        <p class="cname"><span class="n">2</span>투어패스 알뜰 · 중문에서 마무리</p>
+        <ol>
+          <li><span class="tm">10:00</span><span class="ds">면공장 <small>아침 겸 점심</small></span></li>
+          <li><span class="tm">11:00</span><span class="ds">아르떼뮤지엄 <small>바로 옆 · 투어패스 추가금 13,000원/인</small></span></li>
+          <li><span class="tm">12:20</span><span class="ds">점심 <small>애월·한림</small></span></li>
+          <li><span class="tm">13:40</span><span class="ds">액트몬 제주중문 <small>아이존팝 1시간 투어패스 무료 · 중문별장 6분</small></span></li>
+          <li><span class="tm">14:50</span><span class="ds">런닝맨 · K-아일랜드 <small>같은 건물 · 원하면 하나 더 (19,000원 / 14,000원)</small></span></li>
+          <li><span class="tm">15:30</span><span class="ds">중문별장 커피 오마카세</span></li>
+        </ol>
+        <p class="cost">추가 비용 2인 26,000원 (아르떼만) · 액트몬은 투어패스로 0원</p>
+      </div>
+    </div>
+
+    <h3 class="pb-sec">권역별 전체 후보</h3>
+    <div class="tabs" id="pbTabs" role="tablist" aria-label="플랜B 권역"></div>
+    <div id="pbList"></div>
+
+    <p class="pb-legend">
+      투어패스 표기 — <span class="tag free">무료입장</span>추가금 없이 입장 · <span class="tag extra">추가금</span>패스 제시 후 현장 결제 ·
+      <span class="tag na">미확인</span>공식 확인 전 · <span class="tag drive">중문별장</span>차 소요시간·거리(12/6 13:00 출발 TMAP 예측).<br/>
+      요금은 성인 1인 기준이고, 위 <b>티켓·체험 예상 금액</b> 합계에는 넣지 않았어요 — 잠수함이 취소돼 안 간 날에만 쓰는 돈이라서요.
+    </p>
+
+    <div class="pb-excl">
+      <h3>후보에서 뺀 곳 · 주의</h3>
+      <ul>
+        <li><b>무민랜드 제주 · 믿거나말거나(리플리) · 버디프렌즈 플래닛 · 제주 브릭캠퍼스</b> — 모두 영구 폐업(구글 확인).</li>
+        <li><b>포도뮤지엄</b> — 임시 휴관, 예매가 판매대기 상태예요. 방문 전 <b>064-794-5115</b> 확인, 확인 전엔 제외.</li>
+        <li><b>헬로키티 아일랜드 · 건강과 성 박물관 · 제주아트서커스</b> — 12/7(월) 2일차 일정이라 중복 제외.</li>
+        <li><b>이중섭미술관 본관</b> — 확충 공사(2027 재개관). 옆 창작스튜디오 대체 전시로 대신.</li>
+        <li><b>카멜리아힐</b> — 투어패스 무료지만 실외 정원 위주라 비 오면 대온실·카페만.</li>
+        <li><b>아이바가든</b> — 영업시간·요금 확인에 실패했고 실외 정원 위주로 판단돼 목록에서 뺐어요.</li>
+      </ul>
+    </div>
+  </section>
+
   <!-- ================= NOTES ================= -->
   <section class="notes">
     <h2>가기 전에 챙길 것</h2>
@@ -437,6 +585,227 @@
 
   draw('map1', STOPS.day1, ROUTE.day1);
   draw('map2', STOPS.day2, ROUTE.day2);
+</script>
+<script>
+  // ===== 플랜B · 잠수함 미탑승 · 우천 실내활동 =====
+  // 영업시간은 2026-12-06(일) 기준, 차 소요시간·거리는 중문별장(서귀포시 천제연로 337)까지
+  const PB_GROUPS = [
+    {
+      id:'aweol', label:'애월·한림', sub:'면공장 직후 · 서쪽에서 출발할 때',
+      spots:[
+        {name:'아르떼뮤지엄 제주', star:true, drive:'30분 · 24.5km', pass:['extra','추가금 13,000원'],
+         open:'10:00~20:00 (입장 19:00) · 연중무휴',
+         fee:'성인 18,000원 → 투어패스로 13,000원 (1인 5,000원 절감)',
+         memo:'면공장과 같은 부지라 도보 1~2분. 완전 실내 몰입형 미디어아트에 커플 사진이 잘 나와요. 1~1.5시간이면 충분해서 비 오는 날 1순위.'},
+        {name:'한담컬쳐', drive:'45분 · 34.1km', pass:['na','미확인'],
+         open:'10:00~20:00 (라스트 19:40) · 연중무휴',
+         fee:'1인 5,000원',
+         memo:'실크등 3,000개가 만든 100m 터널과 한복 대여, 카페거리 안. 면공장에서 해안도로로 동쪽 약 8km. 투어패스 무료입장은 블로그 근거뿐이라 공식 확인은 안 됐어요.'},
+        {name:'귤밭에댕댕이 체험농장&공방 (바다캔들)', need:'사전예약', drive:'38분 · 32.6km', pass:['na','미확인'],
+         open:'일 10:30~17:30 (수 휴무) · 예약 타임 11:00~16:00 정각',
+         fee:'1인 25,000원 (2인 50,000원)',
+         memo:'1시간 전 과정 실내에서 바다캔들을 만들어요. 사전예약 상품이라 당일 가능 여부는 전화로 확인해야 해요.'},
+        {name:'올망 (자개 모빌)', drive:'39분 · 28.6km', pass:['na','미확인'],
+         open:'11:00~18:00 매일',
+         fee:'1인 35,000원 (2인 70,000원)',
+         memo:'예약 없이 현장 접수라 당일 가장 확실한 공방 대안이에요. 1시간.'},
+        {name:'9.81파크 제주', drive:'27분 · 23.5km', pass:['none','미포함'],
+         open:'09:00~18:00 매일',
+         fee:'입장 무료 · 실내 패키지 37,500원, 실내게임 풀 28,000원대',
+         memo:'실내 레이저태그(아레나·프로아레나), 링고 범퍼카, 스포츠랩. 비가 오면 실내존만 이용하게 돼요.'},
+        {name:'그리스신화박물관 & 트릭아이미술관', drive:'20분 · 17.4km', pass:['free','무료입장'],
+         open:'09:00~18:00 매일',
+         fee:'정가 12,000원대 → 투어패스 무료',
+         memo:'착시 포토존 위주로 1시간 안팎.'},
+        {name:'유동룡미술관 (이타미 준)', need:'예약 권장', drive:'35분 · 24.1km', pass:['none','미포함'],
+         open:'10:00~18:00 (입장 17:00) · 월 휴관 → 일요일 정상',
+         fee:'1인 26,000원 (도민 20,000원 · 티·기념품 포함)',
+         memo:'건축과 전시를 같이 보는 감상형, 1.5시간. 사전 예약을 먼저 해두는 편이 좋아요.'},
+        {name:'제주유리의성', drive:'45~55분 · 35km', pass:['none','미포함'],
+         open:'09:00~19:00 (입장 18:00)',
+         fee:'1인 11,000원',
+         memo:'실내관과 야외 정원이 섞여 있고 동선이 크게 우회해서 후순위예요.'}
+      ]
+    },
+    {
+      id:'andeok', label:'안덕·산간', sub:'이동 길목 · 애월에서 중문으로 내려오는 길',
+      spots:[
+        {name:'제주항공우주박물관', star:true, drive:'26분 · 19.4km', pass:['none','미포함'],
+         open:'09:00~18:00 (입장 17:00) · 셋째 월 휴관 → 일요일 정상',
+         fee:'1인 10,000원 (2인 20,000원)',
+         memo:'대형 실내라 2~3시간도 채워요. 빈 시간을 가장 알차게 쓰는 곳이지만 커플 감성은 약해요.'},
+        {name:'오설록 티뮤지엄', drive:'24분 · 18.3km', pass:['none','해당 없음(무료)'],
+         open:'09:00~18:00',
+         fee:'무료 (프리미엄 티코스 80분 60,000원 · 예약)',
+         memo:'전시와 카페로 1~1.5시간. 차밭 산책은 실외라 비 오면 실내만 보게 돼요.'},
+        {name:'이니스프리 제주하우스 (비누DIY)', drive:'24분 · 18.7km', pass:['na','미확인'],
+         open:'09:00~18:00 (비누 09:00~17:00)',
+         fee:'입장 무료 · 비누DIY 1인 23,000원 (비누 2개 키트)',
+         memo:'오설록 바로 옆이라 같이 들르기 좋아요. 예약은 안 되고 현장 선착순.'},
+        {name:'세계자동차 & 피아노박물관', drive:'15분 · 10.3km', pass:['extra','추가금 5,000원'],
+         open:'09:00~18:00 (입장 17:20) · 연중무휴',
+         fee:'1인 13,000원 → 투어패스 추가금 5,000원',
+         memo:'1~1.5시간. 자동차를 좋아하면 만족도가 높아요.'},
+        {name:'피규어뮤지엄 제주', drive:'13분 · 9.6km', pass:['none','미포함'],
+         open:'09:30~18:00 (입장 17:30) · 연중무휴',
+         fee:'1인 14,000원',
+         memo:'1시간 실내 진열 관람.'},
+        {name:'본태박물관', drive:'19분 · 10.8km', pass:['none','미포함'],
+         open:'10:00~18:00 (입장 17:00) · 연중무휴',
+         fee:'1인 30,000원 (2인 60,000원)',
+         memo:'안도 다다오 설계의 완전 실내. 후보 중 가장 비싸고 가장 조용한 감상형이에요.'},
+        {name:'카멜리아힐 (대온실)', drive:'16분 · 10.6km', pass:['free','무료입장'],
+         open:'08:30~18:00',
+         fee:'1인 12,000원 → 투어패스 무료',
+         memo:'실외 정원 위주라 비 오면 대온실과 카페만. 16:00 대온실 콘서트는 일정과 겹쳐요.'},
+        {name:'곱뜨락아띠 향수공방', need:'예약 필수', drive:'35분 · 25.4km', pass:['na','미확인'],
+         open:'10:00~22:00 매일',
+         fee:'50ml 44,000원 / 100ml 88,000원 / 디퓨저 44,000원',
+         memo:'사전예약 필수, 당일은 유선 문의. 1~2시간 니치향수 만들기.'}
+      ]
+    },
+    {
+      id:'jungmun', label:'중문', sub:'중문관광단지 · 중문별장 5~16분',
+      spots:[
+        {name:'액트몬 제주중문점', star:true, drive:'6분 · 2.4km', pass:['free','아이존팝 1시간 무료'],
+         open:'11:00~19:00 (입장 18:00)',
+         fee:'아이존팝 1시간 11,000원 → 투어패스 무료 · BIG2 20,000 / BIG3 30,000 / BIG4 40,000',
+         memo:'100% 실내. 보물찾기·레이저미션·아이존팝으로 몸 쓰는 놀이여서 20대 커플에 잘 맞아요.'},
+        {name:'런닝맨 제주점', drive:'8분 · 4.0km', pass:['none','미포함'],
+         open:'09:00~19:00 (입장 18:00) · 연중무휴',
+         fee:'60분 19,000원 / 90분 25,000원',
+         memo:'실내 미션 11종. 편한 바지와 운동화로 가세요.'},
+        {name:'K-아일랜드제주 (옛 박물관은살아있다)', drive:'8분 · 4.0km', pass:['none','미포함'],
+         open:'09:00~19:00 (입장 18:00) · 연중무휴',
+         fee:'1인 14,000원',
+         memo:'런닝맨과 같은 건물이라 두 곳을 연속으로 붙일 수 있어요. 제주 테마 착시·미디어 전시.'},
+        {name:'조안베어뮤지엄', drive:'6분 · 2.0km', pass:['free','무료입장'],
+         open:'09:00~17:00 (입장 16:15) · 연중무휴',
+         fee:'1인 12,000원 → 투어패스 무료',
+         memo:'1시간, 작은 정원형 박물관.'},
+        {name:'여미지식물원', drive:'10분 · 4.2km', pass:['na','미확인'],
+         open:'09:00~18:00 (매표 17:30) · 연중무휴',
+         fee:'1인 12,000원 (공식 홈페이지엔 9,000원 표기 — 현장 확인)',
+         memo:'국내 최대 실내 온실이라 비가 와도 1시간 20분은 거뜬해요.'},
+        {name:'테디베어뮤지엄', drive:'10분 · 4.1km', pass:['na','미확인'],
+         open:'09:00~18:00 (입장 17:30) · 연중무휴',
+         fee:'1인 12,000원',
+         memo:'1시간.'},
+        {name:'아프리카박물관', drive:'6분 · 2.2km', pass:['na','미확인'],
+         open:'10:00~18:50 (입장 18:00) · 연중무휴',
+         fee:'1인 11,000원',
+         memo:'유물·미디어파사드·민속공연.'},
+        {name:'제주국제평화센터', drive:'6분 · 2.5km', pass:['na','미확인'],
+         open:'09:00~18:00',
+         fee:'요금 미확인 (공공 전시관)',
+         memo:'조용한 실내 전시, 자투리 시간용.'},
+        {name:'쿰다 볼링 & 서바이벌 레이저사격', drive:'6분 · 1.8km', pass:['none','미포함'],
+         open:'12:00~01:00 매일',
+         fee:'요금 미확인',
+         memo:'비 오는 저녁이나 자투리 시간용 실내 오락.'},
+        {name:'대유랜드 (권총·클레이 사격)', drive:'13분 · 6.9km', pass:['none','미포함'],
+         open:'09:00~17:30 (11~2월)',
+         fee:'권총 12발 35,000원 / 24발 70,000원 / 클레이 16발 45,000원',
+         memo:'실내 사격장. 신분증 필수.'},
+        {name:'워터월드 제주', drive:'16분 · 7.1km', pass:['extra','추가금 24,650원'],
+         open:'10:00~20:00 (입장 19:00) · 연중무휴',
+         fee:'1인 29,000원 → 투어패스 추가금 24,650원',
+         memo:'물 미디어파크라 옷이 젖어요. 1~1.5시간, 갈아입을 옷을 챙기면 좋아요.'}
+      ]
+    },
+    {
+      id:'seogwipo', label:'온천·서귀포', sub:'온천·스파 & 서귀포 시내',
+      spots:[
+        {name:'WE호텔 웰니스 풀', drive:'12분 · 6.1km', pass:['none','미포함'],
+         open:'실내풀 08:00~21:30 (입장 20:30)',
+         fee:'데이패스 정가 30,000원 / 온라인 23,000원~',
+         memo:'커플이 함께 들어갈 수 있는 실내 수영장. 데이패스 잔여와 요금이 아직 확인 안 됐으니 예약을 권해요.'},
+        {name:'산방산 탄산온천', drive:'28분 · 15.1km', pass:['none','미포함'],
+         open:'실내온천 06:00~23:00 · 찜질 06:00~22:00 · 노천 10:00~22:00',
+         fee:'실내온천 14,000원 + 찜질 2,000원 + 노천 5,000원',
+         memo:'⚠ 실내온천·찜질은 남녀 분리라 같이는 못 들어가요. 함께 하려면 야외 노천탕(수영복 대여 2,000원)뿐.'},
+        {name:'이중섭 아카이브전 5부 (창작스튜디오)', drive:'32분 · 13.2km', pass:['none','미포함'],
+         open:'09:00~18:00 (입장 17:30) · 월 휴관 → 일요일 정상',
+         fee:'무료',
+         memo:'이중섭미술관 본관은 공사 중(2027 재개관). 옆 창작스튜디오에서 대체 전시 중이에요(2026.9.2~2027.1.31).'},
+        {name:'기당미술관', drive:'27분 · 12.1km', pass:['none','미포함'],
+         open:'09:00~18:00 (입장 17:30) · 월 휴관',
+         fee:'1인 1,000원',
+         memo:'1시간.'},
+        {name:'소암기념관', drive:'33분 · 13.3km', pass:['none','미포함'],
+         open:'09:00~18:00 (마감 30분 전) · 월 휴관',
+         fee:'무료',
+         memo:'서예, 조용한 실내.'},
+        {name:'왈종미술관', drive:'36분 · 14.2km', pass:['none','미포함'],
+         open:'10:00~18:00 · 월 휴관',
+         fee:'미확인',
+         memo:'1시간.'},
+        {name:'감귤박물관', drive:'44분 · 18.4km', pass:['none','미포함'],
+         open:'09:00~18:00 (입장 17:30) · 1/1·설·추석 휴관',
+         fee:'1인 1,500원 (+감귤따기 5,000원)',
+         memo:'실내 위주지만 감귤따기는 우천 시 중단돼요.'},
+        {name:'귤림공방 (가죽 카드지갑)', need:'영업 확인', drive:'41분 · 17.1km', pass:['na','미확인'],
+         open:'구글 기준 토·일 휴무 ⚠ (출처 충돌)',
+         fee:'1인 45,000원',
+         memo:'한쪽 조사는 무휴였는데 구글은 주말 휴무로 나와요. 전화 확인 전엔 빼는 게 안전해요. 110~180분, 예약제·환불 불가.'},
+        {name:'제주 갓잡앗 오!마이진스쿨 (진 증류)', need:'하루 전 예약', drive:'15~20분 (추정)', pass:['na','미확인'],
+         open:'11:00~18:00 · 동계 화·수 휴무 → 일요일 정상',
+         fee:'US$73.5 표기 (원화 미확인)',
+         memo:'하루 전 예약에 회당 4명이라 12/6은 이미 늦었을 가능성이 커요.'},
+        {name:'프레 향수공방', need:'일요일 확인', drive:'50~60분', pass:['na','미확인'],
+         open:'11:00~19:00 · 일요일 운영 미확인',
+         fee:'1인 45,000원',
+         memo:'제주시내라 동선이 크게 벌어져요. 후순위.'}
+      ],
+      note:'마지막 세 곳(귤림공방·갓잡앗·프레 향수공방)은 전화 확인이 먼저예요. 확인 없이 가면 헛걸음할 수 있어요.'
+    }
+  ];
+
+  (function renderPlanB(){
+    const tabs = document.getElementById('pbTabs');
+    const host = document.getElementById('pbList');
+    if (!tabs || !host) return;
+
+    const escT = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    const spotHTML = (s) =>
+      '<article class="spot">' +
+        '<h4>' + (s.star ? '<span class="star">★</span>' : '') + escT(s.name) + '</h4>' +
+        '<div class="chips">' +
+          '<span class="tag drive">중문별장 ' + escT(s.drive) + '</span>' +
+          '<span class="tag ' + s.pass[0] + '">투어패스 ' + escT(s.pass[1]) + '</span>' +
+          (s.need ? '<span class="tag warn">' + escT(s.need) + '</span>' : '') +
+        '</div>' +
+        '<div class="row"><span class="lb">영업</span><span class="vl">' + escT(s.open) + '</span></div>' +
+        '<div class="row"><span class="lb">요금</span><span class="vl">' + escT(s.fee) + '</span></div>' +
+        '<p class="memo">' + escT(s.memo) + '</p>' +
+      '</article>';
+
+    const paint = (id) => {
+      const g = PB_GROUPS.filter((x) => x.id === id)[0] || PB_GROUPS[0];
+      host.innerHTML = '<p class="pb-gsub">' + escT(g.sub) + '</p>' +
+        g.spots.map(spotHTML).join('') +
+        (g.note ? '<p class="pb-gnote">' + escT(g.note) + '</p>' : '');
+    };
+
+    tabs.innerHTML = PB_GROUPS.map((g, i) =>
+      '<button type="button" class="tab' + (i === 0 ? ' on' : '') + '" role="tab" data-g="' + g.id + '" aria-selected="' + (i === 0) + '" aria-pressed="' + (i === 0) + '">' + escT(g.label) + '</button>'
+    ).join('');
+
+    tabs.addEventListener('click', (e) => {
+      const b = e.target.closest('.tab');
+      if (!b) return;
+      Array.prototype.forEach.call(tabs.children, (x) => {
+        const on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-selected', on);
+        x.setAttribute('aria-pressed', on);
+      });
+      paint(b.getAttribute('data-g'));
+    });
+
+    paint(PB_GROUPS[0].id);
+  })();
 </script>
 <script>
   // ===== 여자친구 의견 → 합동 비서실 대화방 =====
