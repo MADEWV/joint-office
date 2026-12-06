@@ -241,6 +241,43 @@
     color:var(--sea-deep);text-decoration:none;border-bottom:1px dashed #b6d5dc;
   }
 
+  /* ===== 1일차 케이크 ===== */
+  .cket{margin-top:36px;}
+  .ck-badge{
+    display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.14em;
+    color:#8a5a12;background:#fdf1dc;border:1px solid #f0dfc0;
+    padding:3px 9px;border-radius:999px;margin-bottom:8px;
+  }
+  .ck-alert{
+    margin:12px 0 14px;background:#fff;border:1px solid var(--line);border-left:4px solid #b07b2a;
+    border-radius:12px;padding:11px 13px;font-size:12.5px;color:#39474d;line-height:1.6;word-break:keep-all;
+  }
+  .ck-alert b{color:var(--ink);}
+  .ck-grp{
+    display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+    margin:22px 0 9px;font-size:14px;font-weight:800;color:var(--sea-deep);letter-spacing:-.01em;
+  }
+  .ck-grp .t{font-size:11px;font-weight:700;color:#8a9498;letter-spacing:0;}
+  .ck-list{display:grid;gap:9px;}
+  .ck-list .spot{margin-bottom:0;}
+  .ck-list .spot h4 .ltr{
+    display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;
+    border-radius:50%;border:1.5px dashed #b07b2a;color:#8a5a12;
+    font-size:10.5px;font-weight:800;margin-right:6px;vertical-align:1px;
+  }
+  .ck-list .spot h4 small{font-weight:600;font-size:11.5px;color:var(--ink-soft);margin-left:3px;}
+  .ck-map{height:212px;margin:0 0 4px;}
+  .ck-maphint{font-size:11.5px;color:var(--ink-soft);margin:8px 2px 6px;}
+  .pin.cake{border-style:dashed;border-color:#b07b2a;background:#fff;color:#8a5a12;}
+  .pin.cake.rec{background:#fdf3d9;border-style:solid;}
+  .pin.cake-end{border-color:#7b878c;color:#5b6b73;background:#f6f4ef;font-size:10px;font-weight:800;}
+  .ck-pick{
+    margin:14px 0 0;padding:11px 13px;background:#fdf8ee;border:1px solid #f0e2c8;border-radius:12px;
+    font-size:12.5px;color:#2b3a41;line-height:1.7;word-break:keep-all;
+  }
+  .ck-pick b{color:#8a5a12;}
+  .ck-legend{margin:10px 0 0;font-size:11.5px;color:#8a9498;line-height:1.7;word-break:keep-all;}
+
   footer{text-align:center;font-size:11.5px;color:#9aa3a6;margin-top:32px;line-height:1.75;}
 
   .pin{
@@ -364,6 +401,7 @@
           <h3>중문별장 <small>커피 오마카세 → 감귤따기</small></h3>
           <p><span class="tag move">이동 28분 · 15:00 도착</span><span class="tag keep">커피 15:30 정시</span><span class="tag">귤 따기 16:00~16:40</span>커피는 정시 시작이라 15:20까지 입장 · 귤 따기는 날씨 보고 현장에서 결정</p>
           <p class="pay"><span class="tag money">커피 2인 34,000원</span><span class="num">1인 17,000원</span> — 귤 따기는 1인 10,000원 <b>현장 결제</b> · 투어패스 미포함</p>
+          <p><a class="jump" href="#cake">🎂 케이크 살 만한 곳 보기 ↓</a></p>
         </div>
       </li>
       <li>
@@ -389,6 +427,7 @@
           <h3>도구리 3083 체크인</h3>
           <p><span class="tag move">이동 48분</span>대정읍 노을해안로 · 바다 앞 숙소</p>
           <p><a class="jump" href="#ho">🐟 가는 길 회 포장 4곳 보기 ↓</a></p>
+          <p><a class="jump" href="#cake">🎂 케이크 살 만한 곳 보기 ↓</a></p>
         </div>
       </li>
     </ul>
@@ -471,6 +510,204 @@
         몇 곳만 열어 두고 <b>가는 길에 전화로 재고를 물어보는</b> 방식이 가장 확실해요.
       </p>
       <p class="ho-legend">위 지도의 <b>A~D</b> 점선 핀이 이 4곳이고, <b>출</b>은 까망돼지, <b>숙</b>은 도구리 3083이에요. 영업시간은 12/6(일) 기준으로 확인한 값이라, 당일 전화 한 통이 가장 정확해요.</p>
+    </section>
+
+    <!-- ===== 1일차 케이크 ===== -->
+    <section class="cket" id="cake">
+      <span class="ck-badge">🎂 1일차 · 케이크</span>
+      <h2 class="day-title">케이크 살 만한 곳</h2>
+      <p class="day-sum">오늘 동선에서 들를 수 있는 케이크·베이커리 12곳이에요. 예약 없이 쇼케이스에서 바로 고를 수 있는 곳부터, 숙소 근처에서 밤 11시까지 여는 곳까지 권역별로 묶었어요.</p>
+      <p class="stat"><span>12/6(일) 영업시간 확인</span><span>12곳</span><span>차 소요는 도로 기준</span></p>
+
+      <p class="ck-alert">
+        <b>당일 품절·예약 여부는 방문 전 전화 한 통이 가장 정확해요.</b> 홀케이크는 <b>하루 전 예약</b>이 필요한 곳이 있고(티나케이크·핑크베어), 쇼케이스 홀케이크도 그날 만든 만큼 일찍 나가요.
+        생크림·무스 케이크는 차에서 오래 두면 흐르니 <b>숙소로 가는 마지막 코스</b>에서 사는 게 좋고, 초·초콜릿 문구는 살 때 같이 요청하면 돼요.
+      </p>
+
+      <p class="ck-grp">① 오후 서귀포 <span class="t">잠수함 14:30 복귀 → 15:20 중문별장</span></p>
+      <div class="map ck-map" id="cakeMap1"></div>
+      <p class="ck-maphint">잠수함에서 차 8~10분 거리 · 금색 <b>A</b>는 08~22시라 가장 여유 있고, <b>B·C</b>는 20시에 닫아요. 핀을 누르면 영업시간·전화가 떠요.</p>
+      <div class="ck-list">
+        <article class="spot">
+          <h4><span class="ltr">A</span>채점석 베이커리 <small>혁신도시</small></h4>
+          <div class="chips">
+            <span class="tag star">당일 구매 무난</span>
+            <span class="tag drive">잠수함에서 차 8분 · 6.2km</span>
+            <span class="tag">포장</span>
+            <span class="tag">건물 뒤 주차</span>
+          </div>
+          <div class="row"><span class="lb">영업</span><span class="vl">매일 08:00~22:00</span></div>
+          <div class="row"><span class="lb">전화</span><span class="vl">064-739-0033</span></div>
+          <div class="row"><span class="lb">주소</span><span class="vl">제주 서귀포시 서호남로32번길 29 · <a href="http://place.map.kakao.com/1476528259" target="_blank" rel="noopener">지도</a></span></div>
+          <p class="memo">제과기능장이 운영하는 빵집이라 케이크 종류가 많아요. 생크림·블루베리 케이크에 큰 조각 타르트, 홀케이크까지 쇼케이스에서 바로 살 수 있고 케이크 초도 팔아요. 08:00~22:00로 하루 중 가장 오래 열어 일정이 밀려도 여유가 있어요.</p>
+        </article>
+
+        <article class="spot">
+          <h4><span class="ltr">B</span>티나케이크 <small>서귀포 신시가지</small></h4>
+          <div class="chips">
+            <span class="tag star">조각 당일 구매</span>
+            <span class="tag warn">홀케이크 1일 전 예약</span>
+            <span class="tag drive">잠수함에서 차 10분 · 7.5km</span>
+          </div>
+          <div class="row"><span class="lb">영업</span><span class="vl">매일 10:00~20:00</span></div>
+          <div class="row"><span class="lb">전화</span><span class="vl">010-3323-6185</span></div>
+          <div class="row"><span class="lb">주소</span><span class="vl">제주 서귀포시 신서로 50 1층 · <a href="http://place.map.kakao.com/27469114" target="_blank" rel="noopener">지도</a></span></div>
+          <p class="memo">제주구좌당근 케이크(8,000원)가 시그니처고 크레페·뉴욕치즈·브라우니·마스카포네 타르트 같은 조각이 10가지 넘어요. 홀케이크(생일케이크)는 픽업 하루 전 13시까지 예약이라 오늘은 조각으로 고르는 게 현실적이에요. 가게 앞 주차 2대.</p>
+        </article>
+
+        <article class="spot">
+          <h4><span class="ltr">C</span>핑크베어케이크 <small>법환동</small></h4>
+          <div class="chips">
+            <span class="tag warn">홀케이크 예약 권장</span>
+            <span class="tag drive">잠수함에서 차 9분 · 6.9km</span>
+            <span class="tag">포장·예약</span>
+          </div>
+          <div class="row"><span class="lb">영업</span><span class="vl">09:00~20:00 (월 휴무)</span></div>
+          <div class="row"><span class="lb">전화</span><span class="vl">0507-1497-7506 · 0503-7153-2383</span></div>
+          <div class="row"><span class="lb">주소</span><span class="vl">제주 서귀포시 김정문화로 39 1층 · <a href="http://place.map.kakao.com/1275111330" target="_blank" rel="noopener">지도</a></span></div>
+          <p class="memo">100% 동물성 생크림에 제철 과일을 가득 올린 홀케이크가 강점이에요(미니 3만5천~4만원, 1호 5만~5만5천원대). 홀케이크는 최소 하루 전 예약이고 당일엔 과일산도·떠먹는 케이크·컵케이크 위주예요. 최근 후기에 11:00~19:00로 적은 곳도 있어 들르기 전 전화가 안전해요.</p>
+        </article>
+      </div>
+
+      <p class="ck-grp">② 중문 <span class="t">15:30 중문별장 · 18:15 까망돼지 · 20:30 숙소로</span></p>
+      <div class="map ck-map" id="cakeMap2"></div>
+      <p class="ck-maphint">중문별장·까망돼지에서 차 1~4분 · <b>E</b>는 19시, <b>D</b>는 20시 마감이라 저녁 전에, <b>F</b>는 21:30까지라 저녁 후에도 돼요.</p>
+      <div class="ck-list">
+        <article class="spot">
+          <h4><span class="ltr">D</span>언제나 달달</h4>
+          <div class="chips">
+            <span class="tag warn">커스텀은 예약 권장</span>
+            <span class="tag drive">중문별장 2분 · 까망돼지 2분</span>
+            <span class="tag">포장</span>
+          </div>
+          <div class="row"><span class="lb">영업</span><span class="vl">13:00~20:00 · 일요일 영업</span></div>
+          <div class="row"><span class="lb">전화</span><span class="vl">0506-418-0312</span></div>
+          <div class="row"><span class="lb">주소</span><span class="vl">제주 서귀포시 천제연로 177 1층 · <a href="https://map.kakao.com/?q=%EC%96%B8%EC%A0%9C%EB%82%98%20%EB%8B%AC%EB%8B%AC" target="_blank" rel="noopener">지도</a></span></div>
+          <p class="memo">곰돌이·도시락·포토케이크 같은 커스텀 케이크로 알려진 곳이에요. 디자인 케이크는 사전 예약이 필수에 가깝고, 당일 구매는 미니·도시락 재고에 달려 있어요. 케이크 주문은 카카오채널 '언제나달달'로도 받아요. 가게 앞 주차 1대.</p>
+        </article>
+
+        <article class="spot">
+          <h4><span class="ltr">E</span>색달로망스</h4>
+          <div class="chips">
+            <span class="tag warn">주문 제작 전용</span>
+            <span class="tag drive">까망돼지 차 1분 · 0.6km</span>
+            <span class="tag">무료 주차</span>
+          </div>
+          <div class="row"><span class="lb">영업</span><span class="vl">11:00~19:00</span></div>
+          <div class="row"><span class="lb">전화</span><span class="vl">010-2521-1799</span></div>
+          <div class="row"><span class="lb">주소</span><span class="vl">제주 서귀포시 색달로72번길 1 · <a href="http://place.map.kakao.com/435677061" target="_blank" rel="noopener">지도</a></span></div>
+          <p class="memo">매장 메뉴에 <b>'디자인케이크만 판매(카페 운영 잠정휴업)'</b>라고 적혀 있어요. 진열된 조각을 사는 곳이 아니라 주문 제작 위주라, 오늘 쓰려면 당일 픽업이 되는지 먼저 전화로 물어보세요. 까망돼지에서 차로 1분 거리예요.</p>
+        </article>
+
+        <article class="spot">
+          <h4><span class="ltr">F</span>파르나스 호텔 제주 <small>폰드메르 라운지</small></h4>
+          <div class="chips">
+            <span class="tag">21:30까지</span>
+            <span class="tag drive">까망돼지 차 3분 · 1.9km</span>
+            <span class="tag">포장</span>
+          </div>
+          <div class="row"><span class="lb">영업</span><span class="vl">매일 08:00~21:30 (라스트오더 21:00)</span></div>
+          <div class="row"><span class="lb">전화</span><span class="vl">064-801-5510</span></div>
+          <div class="row"><span class="lb">주소</span><span class="vl">제주 서귀포시 중문관광로72번길 100 EAST동 L층 · <a href="https://map.kakao.com/?q=%ED%8C%8C%EB%A5%B4%EB%82%98%EC%8A%A4%20%ED%98%B8%ED%85%94%20%EC%A0%9C%EC%A3%BC%20%ED%8F%B0%EB%93%9C%EB%A9%94%EB%A5%B4%20%EB%9D%BC%EC%9A%B4%EC%A7%80" target="_blank" rel="noopener">지도</a></span></div>
+          <p class="memo">돌하르방 케이크·한라봉 무스 케이크 19,000원, 딸기 케이크 24,000원대(후기 기준)라 제주다운 비주얼이 강해요. <b>까망돼지 저녁을 마친 20:30에 열려 있는 중문 쪽 거의 유일한 후보</b>이고 19:00~21:30 케이크 30% 해피아워도 있어요(현장 확인). 조각·홀 재고는 당일 문의, 주차 5시간 무료.</p>
+        </article>
+      </div>
+
+      <p class="ck-grp">③ 숙소 바로 옆 <span class="t">20:30 도구리 3083 체크인 · 차 2분</span></p>
+      <div class="ck-list">
+        <article class="spot">
+          <h4><span class="ltr">H</span>미쁜제과 <small>대정 신도리 · 숙소 2분</small></h4>
+          <div class="chips">
+            <span class="tag star">당일 구매 무난</span>
+            <span class="tag drive">숙소에서 차 2분 · 1.2km</span>
+            <span class="tag">한옥 베이커리</span>
+            <span class="tag">주차</span>
+          </div>
+          <div class="row"><span class="lb">영업</span><span class="vl">매일 09:00~20:00 (라스트오더 19:30)</span></div>
+          <div class="row"><span class="lb">전화</span><span class="vl">070-8822-9212</span></div>
+          <div class="row"><span class="lb">주소</span><span class="vl">제주 서귀포시 대정읍 도원남로 16 · <a href="http://place.map.kakao.com/28741599" target="_blank" rel="noopener">지도</a></span></div>
+          <p class="memo">숙소에서 가장 가까운 빵집이에요. 소금빵이 시그니처고 조각 케이크·타르트·홀케이크(과일 케이크 3만8천원대·후기 기준)도 있어요. 다만 <b>20:00에 닫아 20:30 체크인 뒤엔 못 가요</b> — 저녁 먹기 전에 들르거나, 2일차 아침(09:00 오픈)에 사는 게 현실적이에요.</p>
+        </article>
+      </div>
+
+      <p class="ck-grp">④ 모슬포 <span class="t">숙소에서 차 12~14분 · 체크인 후 늦게까지</span></p>
+      <div class="map ck-map" id="cakeMap3"></div>
+      <p class="ck-maphint">모슬포 시내 · <b>I</b>는 23:00, <b>J</b>는 22:30, <b>K</b>는 20:00 마감이에요. 세 곳이 서로 1km 안이라 차로 옮겨 다니기 쉬워요.</p>
+      <div class="ck-list">
+        <article class="spot">
+          <h4><span class="ltr">I</span>재클린디저트 <small>모슬포</small></h4>
+          <div class="chips">
+            <span class="tag">밤 11시까지</span>
+            <span class="tag drive">숙소에서 차 14분 · 11.6km</span>
+          </div>
+          <div class="row"><span class="lb">영업</span><span class="vl">매일 09:00~23:00</span></div>
+          <div class="row"><span class="lb">전화</span><span class="vl">064-792-8705</span></div>
+          <div class="row"><span class="lb">주소</span><span class="vl">제주 서귀포시 대정읍 최남단해안로 26-1 · <a href="http://place.map.kakao.com/27167127" target="_blank" rel="noopener">지도</a></span></div>
+          <p class="memo">모슬포 디저트 카페로 당근케이크 6,000원 같은 조각 위주예요. 23:00까지 해서 체크인 후 21~22시에 움직여도 여유가 있어요. 홀케이크는 준비 수량이 적을 수 있으니 전화로 확인.</p>
+        </article>
+
+        <article class="spot">
+          <h4><span class="ltr">J</span>파리바게뜨 제주대정점 <small>모슬포</small></h4>
+          <div class="chips">
+            <span class="tag">밤 10시 30분까지</span>
+            <span class="tag drive">숙소에서 차 14분 · 11.5km</span>
+          </div>
+          <div class="row"><span class="lb">영업</span><span class="vl">매일 07:30~22:30</span></div>
+          <div class="row"><span class="lb">전화</span><span class="vl">064-792-8279</span></div>
+          <div class="row"><span class="lb">주소</span><span class="vl">제주 서귀포시 대정읍 상모로 326 · <a href="http://place.map.kakao.com/12353500" target="_blank" rel="noopener">지도</a></span></div>
+          <p class="memo">체크인 후에도 갈 수 있는 가장 확실한 곳이에요. 홀케이크·초·촛불까지 한 번에 되고 22:30까지 열어요. 케이크 종류는 그날 매장 재고에 달려 있어 전화로 물어보면 빨라요.</p>
+        </article>
+
+        <article class="spot">
+          <h4><span class="ltr">K</span>뚜레쥬르 제주모슬포점</h4>
+          <div class="chips">
+            <span class="tag warn">20:00 마감</span>
+            <span class="tag drive">숙소에서 차 12분 · 10.1km</span>
+          </div>
+          <div class="row"><span class="lb">영업</span><span class="vl">매일 09:30~20:00</span></div>
+          <div class="row"><span class="lb">전화</span><span class="vl">064-792-0003</span></div>
+          <div class="row"><span class="lb">주소</span><span class="vl">제주 서귀포시 대정읍 일주서로 2641 · <a href="http://place.map.kakao.com/824643541" target="_blank" rel="noopener">지도</a></span></div>
+          <p class="memo">1일차엔 체크인(20:30)보다 먼저 닫아서 어려워요. 2일차 아침이나 점심 전에 들르기 좋고, 홀케이크 재고는 매장에 물어보면 돼요.</p>
+        </article>
+      </div>
+
+      <p class="ck-grp">⑤ 안덕·애월 <span class="t">1일차 오전 · 2일차 아침 참고</span></p>
+      <div class="ck-list">
+        <article class="spot">
+          <h4><span class="ltr">G</span>앨리스케이커리 <small>안덕 상창</small></h4>
+          <div class="chips">
+            <span class="tag">제주 쌀케이크</span>
+            <span class="tag drive">까망돼지 차 8분 · 7.0km</span>
+            <span class="tag warn">숙소 방향은 +14분</span>
+          </div>
+          <div class="row"><span class="lb">영업</span><span class="vl">10:30~19:30</span></div>
+          <div class="row"><span class="lb">전화</span><span class="vl">064-792-9897</span></div>
+          <div class="row"><span class="lb">주소</span><span class="vl">제주 서귀포시 안덕면 한창로 271 · <a href="http://place.map.kakao.com/1998931753" target="_blank" rel="noopener">지도</a></span></div>
+          <p class="memo">정원이 있는 쌀케이크 전문 카페예요. 홀케이크는 예약 가능, 조각은 당일 구매돼요. 다만 숙소로 가는 길에서 북쪽으로 돌아가야 해서(까망돼지→숙소 20분이 34분) 1일차엔 무리이고, <b>2일차 아침 숙소→건강과 성 박물관 길에 차 7분</b>이라 그때 들르는 편이 나아요.</p>
+        </article>
+
+        <article class="spot">
+          <h4><span class="ltr">L</span>로즈모스케이크</h4>
+          <div class="chips">
+            <span class="tag">딸기 시즌 조각</span>
+            <span class="tag drive">면공장에서 차 18분 · 13.8km</span>
+            <span class="tag warn">일정상 빠듯</span>
+          </div>
+          <div class="row"><span class="lb">영업</span><span class="vl">11:00~18:30 (월 휴무)</span></div>
+          <div class="row"><span class="lb">전화</span><span class="vl">010-2163-9131</span></div>
+          <div class="row"><span class="lb">주소</span><span class="vl">제주 제주시 애월읍 번대동길 4 · <a href="http://place.map.kakao.com/1390404433" target="_blank" rel="noopener">지도</a></span></div>
+          <p class="memo">딸기 시즌 조각·모둠 포장으로 알려진 곳이에요. 11:00 오픈이라 면공장(10:00)→아르떼(10:50)→11:50 출발 사이엔 들를 틈이 거의 없고, 2일차엔 공항에서 차 14분이라 반납 18:00에 맞추면 빠듯해요. 참고로만 봐 주세요.</p>
+        </article>
+      </div>
+
+      <p class="ck-pick">
+        <b>동선으로 고르면</b> — · 잠수함 직후 <b>채점석</b>(08~22시 · 차 8분) ·
+        · 중문 저녁 전 <b>색달로망스</b>(차 1분 · 전화 필수)나 <b>언제나 달달</b> ·
+        · 저녁 후에도 <b>폰드메르</b>(21:30) · <b>파리바게뜨 대정</b>(22:30) · <b>재클린</b>(23:00) ·
+        · 숙소 바로 옆 <b>미쁜제과</b>(차 2분, 20:00 마감이라 2일차 아침).
+        <b>홀케이크가 필요하면</b> 채점석·폰드메르·파리바게뜨처럼 쇼케이스에 있는 곳을 먼저 전화하고, 티나케이크·핑크베어 홀케이크는 하루 전 예약이라 오늘은 조각으로.
+      </p>
+      <p class="ck-legend">영업시간은 12/6(일) 기준으로 카카오맵·매장 안내에서 확인한 값이에요. 임시휴무·재료 소진으로 달라질 수 있으니 방문 전 전화가 가장 정확해요. <b>밀까루 중문점</b>은 12/4~12/6 임시휴무라 뺐어요(평소 일요일 12:00~18:00).</p>
     </section>
   </section>
 
@@ -676,6 +913,22 @@
     {n:"D", name:"모슬포마라수산시장", lat:33.2163831, lng:126.2514666, note:"회 포장 · 11:00~22:00 (수 휴무)"}
   ];
 
+  // 1일차 케이크 후보 (지도 참고 핀 · rec = 예약 없이 당일 구매 무난)
+  const CAKE_STOPS = [
+    {n:"A", name:"채점석 베이커리", lat:33.24848943, lng:126.51417532, note:"매일 08:00~22:00 · 064-739-0033 · 당일 구매 무난", rec:true},
+    {n:"B", name:"티나케이크 서귀포시점", lat:33.25443425, lng:126.50535242, note:"매일 10:00~20:00 · 010-3323-6185 · 홀케이크 1일 전 예약", rec:true},
+    {n:"C", name:"핑크베어케이크", lat:33.25164718, lng:126.50895656, note:"09:00~20:00 (월 휴무) · 0507-1497-7506 · 홀케이크 예약 권장"},
+    {n:"D", name:"언제나 달달", lat:33.25206401, lng:126.42371704, note:"13:00~20:00 · 0506-418-0312 · 커스텀은 예약 권장"},
+    {n:"E", name:"색달로망스", lat:33.26076222, lng:126.41107345, note:"11:00~19:00 · 010-2521-1799 · 주문 제작 전용"},
+    {n:"F", name:"파르나스 호텔 폰드메르 라운지", lat:33.24459343, lng:126.40576324, note:"매일 08:00~21:30 · 064-801-5510"},
+    {n:"G", name:"앨리스케이커리 제주", lat:33.28378842, lng:126.35316782, note:"10:30~19:30 · 064-792-9897"},
+    {n:"H", name:"미쁜제과", lat:33.26916012, lng:126.18005964, note:"매일 09:00~20:00 · 070-8822-9212 · 당일 구매 무난", rec:true},
+    {n:"I", name:"재클린디저트 모슬포점", lat:33.21814982, lng:126.25200076, note:"매일 09:00~23:00 · 064-792-8705"},
+    {n:"J", name:"파리바게뜨 제주대정점", lat:33.22230561, lng:126.2545957, note:"매일 07:30~22:30 · 064-792-8279"},
+    {n:"K", name:"뚜레쥬르 제주모슬포점", lat:33.22889813, lng:126.24829074, note:"매일 09:30~20:00 · 064-792-0003"},
+    {n:"L", name:"로즈모스케이크", lat:33.47837157, lng:126.39200937, note:"11:00~18:30 (월 휴무) · 010-2163-9131"}
+  ];
+
   // 실제 도로 주행 경로 (OSRM 도로망 기준 · 2026-11-28 재계산)
   const ROUTE = {
     day1: [[33.506554,126.49301],[33.50484,126.490964],[33.503418,126.491381],[33.502304,126.490891],[33.499574,126.485889],[33.496407,126.481273],[33.494613,126.477868],[33.49319,126.47552],[33.489156,126.470455],[33.485522,126.466156],[33.481952,126.463399],[33.474132,126.463443],[33.472831,126.462943],[33.469876,126.460292],[33.465981,126.456539],[33.463993,126.455479],[33.463117,126.452342],[33.461719,126.449441],[33.460433,126.447413],[33.457117,126.443284],[33.447448,126.43608],[33.445095,126.432258],[33.445058,126.43122],[33.446343,126.429999],[33.44696,126.426292],[33.447124,126.420719],[33.446867,126.418111],[33.445531,126.413842],[33.444874,126.410855],[33.443091,126.409533],[33.442006,126.407769],[33.442924,126.405099],[33.443335,126.403765],[33.442825,126.401453],[33.442912,126.399468],[33.442827,126.397373],[33.443219,126.395211],[33.443057,126.393367],[33.443364,126.390157],[33.442425,126.386437],[33.442679,126.382905],[33.441421,126.38013],[33.440948,126.376917],[33.437464,126.373026],[33.436947,126.36821],[33.437697,126.363131],[33.436879,126.360636],[33.43533,126.355836],[33.42943,126.352313],[33.422866,126.350332],[33.416186,126.343938],[33.408788,126.339753],[33.404728,126.337588],[33.403622,126.338839],[33.402195,126.338691],[33.401668,126.340934],[33.400831,126.342503],[33.3998,126.343818],[33.397892,126.345639],[33.396036,126.343863],[33.397301,126.346128],[33.394326,126.349801],[33.391543,126.354694],[33.390025,126.355715],[33.389547,126.357769],[33.388389,126.359531],[33.385914,126.362335],[33.384484,126.364744],[33.38339,126.366951],[33.380811,126.37012],[33.379114,126.370393],[33.37698,126.369679],[33.375306,126.369236],[33.373653,126.368795],[33.372184,126.368539],[33.367709,126.368032],[33.363924,126.36636],[33.356549,126.36138],[33.351825,126.35952],[33.342098,126.356658],[33.330995,126.354612],[33.321257,126.350691],[33.315173,126.348042],[33.308887,126.34436],[33.305829,126.343826],[33.302561,126.344607],[33.298084,126.347415],[33.295629,126.350492],[33.290734,126.351587],[33.284133,126.354073],[33.280428,126.359758],[33.2793,126.367533],[33.27819,126.37292],[33.275863,126.378169],[33.27275,126.384624],[33.27026,126.38975],[33.268839,126.394692],[33.26808,126.40154],[33.26685,126.41019],[33.26476,126.4179],[33.262506,126.422182],[33.262353,126.427021],[33.260632,126.427162],[33.25905,126.4271],[33.257578,126.42941],[33.254954,126.436818],[33.252494,126.44509],[33.252841,126.449325],[33.252815,126.452597],[33.252965,126.454039],[33.254202,126.459095],[33.253766,126.46148],[33.252987,126.464705],[33.252795,126.469222],[33.252645,126.472463],[33.252467,126.475603],[33.251875,126.477132],[33.250406,126.479744],[33.250196,126.482562],[33.250444,126.488407],[33.249857,126.491726],[33.250078,126.50026],[33.249545,126.508066],[33.248219,126.513197],[33.247585,126.517925],[33.246938,126.524378],[33.247515,126.529131],[33.24799,126.532182],[33.249311,126.534244],[33.250963,126.536302],[33.254036,126.539505],[33.254937,126.540618],[33.255304,126.542848],[33.255271,126.544475],[33.254382,126.546903],[33.252322,126.551566],[33.25191,126.552995],[33.248767,126.55292],[33.246728,126.552989],[33.244433,126.554116],[33.243836,126.554878],[33.243845,126.555095],[33.243469,126.557317],[33.242221,126.558749],[33.24139,126.558193],[33.240442,126.557951],[33.240856,126.558277],[33.240959,126.558512],[33.24031,126.558473],[33.239377,126.558379],[33.239408,126.558444],[33.240361,126.558354],[33.241023,126.558511],[33.240629,126.558156],[33.24061,126.557947],[33.241621,126.558303],[33.242438,126.558743],[33.2435,126.556938],[33.243925,126.555079],[33.243969,126.554865],[33.245564,126.553417],[33.247675,126.552992],[33.251382,126.553434],[33.252035,126.552847],[33.252691,126.551043],[33.254946,126.545844],[33.255456,126.543951],[33.255244,126.541424],[33.254985,126.540445],[33.25381,126.539087],[33.250928,126.53608],[33.248841,126.533438],[33.247889,126.53128],[33.247602,126.528885],[33.247043,126.52422],[33.247702,126.51816],[33.248144,126.51384],[33.249444,126.508406],[33.249985,126.505562],[33.250215,126.499745],[33.249952,126.492071],[33.250591,126.489759],[33.250413,126.484704],[33.250338,126.481217],[33.250844,126.478784],[33.252287,126.476744],[33.252736,126.474558],[33.252805,126.471251],[33.253029,126.466124],[33.253233,126.464122],[33.254302,126.459781],[33.253492,126.455666],[33.252923,126.452842],[33.253054,126.450458],[33.252626,126.44636],[33.252037,126.441955],[33.251501,126.438316],[33.251329,126.431542],[33.251205,126.431306],[33.247205,126.429776],[33.245808,126.428865],[33.243436,126.4254],[33.24321,126.42472],[33.242835,126.42524],[33.241504,126.426659],[33.23907,126.426492],[33.238746,126.426211],[33.240404,126.42775],[33.24282,126.425427],[33.244347,126.426866],[33.24602,126.429102],[33.249194,126.430668],[33.251394,126.429413],[33.251731,126.424382],[33.252216,126.422089],[33.253668,126.419375],[33.255422,126.413546],[33.256778,126.413429],[33.258054,126.413605],[33.25801,126.407418],[33.25812,126.405906],[33.258923,126.403846],[33.259735,126.402402],[33.261685,126.401163],[33.262382,126.399874],[33.263237,126.396761],[33.264135,126.393351],[33.264429,126.391567],[33.264596,126.388806],[33.264322,126.384818],[33.264122,126.382183],[33.264288,126.378232],[33.264388,126.376341],[33.264548,126.375166],[33.265187,126.372708],[33.264892,126.371328],[33.263876,126.370309],[33.262374,126.368832],[33.261809,126.367234],[33.261314,126.364161],[33.260925,126.362334],[33.260185,126.360502],[33.260022,126.358465],[33.260026,126.356576],[33.259617,126.355077],[33.258439,126.353322],[33.257647,126.351912],[33.256926,126.349529],[33.255384,126.344162],[33.254791,126.342167],[33.254243,126.340786],[33.251639,126.333759],[33.250682,126.329887],[33.250819,126.325525],[33.250661,126.322582],[33.250301,126.320069],[33.250589,126.318225],[33.250744,126.315185],[33.250678,126.30988],[33.250649,126.303866],[33.250589,126.297771],[33.250564,126.293461],[33.250373,126.288517],[33.250062,126.284202],[33.249921,126.283243],[33.249373,126.281597],[33.248404,126.279031],[33.247579,126.276787],[33.246189,126.275],[33.24359,126.272365],[33.24059,126.27063],[33.237179,126.268222],[33.233268,126.264911],[33.229441,126.261024],[33.228027,126.25419],[33.229519,126.248163],[33.235918,126.235587],[33.241069,126.232839],[33.241862,126.230736],[33.242757,126.228466],[33.244041,126.226227],[33.246432,126.222329],[33.248684,126.219529],[33.25138,126.216225],[33.254764,126.2123],[33.258917,126.209024],[33.262149,126.206607],[33.263848,126.204194],[33.266682,126.197084],[33.268651,126.192523],[33.272099,126.189478],[33.274859,126.188889],[33.274028,126.187401],[33.27215,126.182707],[33.270643,126.18164],[33.268437,126.179386],[33.269423,126.177633],[33.270796,126.175581],[33.27161,126.174757],[33.271968,126.173884],[33.272624,126.173285],[33.273889,126.172059],[33.274646,126.172394],[33.274895,126.172389]],
@@ -740,9 +993,40 @@
     setTimeout(()=>map.invalidateSize(), 250);
   }
 
+  // 케이크 후보만 따로 보는 작은 지도 (일정 메인 지도와 핀 분리 · 권역별 2장)
+  function drawCake(id, stops){
+    const el = document.getElementById(id);
+    if (!el) return null;
+    const map = L.map(el, {scrollWheelZoom:false, zoomControl:true});
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom:18,
+      attribution:'&copy; OpenStreetMap'
+    }).addTo(map);
+
+    const pts = stops.map(s=>[s.lat,s.lng]);
+
+    stops.forEach(s=>{
+      const cls = 'pin cake' + (s.rec ? ' rec' : '');
+      const icon = L.divIcon({className:'', html:'<div class="'+cls+'">'+s.n+'</div>', iconSize:[24,24], iconAnchor:[12,12]});
+      L.marker([s.lat,s.lng], {icon, title:s.name, zIndexOffset:100}).addTo(map)
+        .bindPopup('<b>'+s.n+'. '+s.name+'</b><br>'+s.note)
+        .on('click', ()=>{ map.flyTo([s.lat,s.lng], Math.max(map.getZoom(), 15), {duration:.6}); });
+    });
+
+    map.fitBounds(L.latLngBounds(pts), {padding:[24,24]});
+    setTimeout(()=>map.invalidateSize(), 250);
+    return map;
+  }
+
   draw('map1', STOPS.day1, ROUTE.day1);
   draw('map2', STOPS.day2, ROUTE.day2);
   drawHo();
+  const C_SEOGWIPO = CAKE_STOPS.filter(s=>'ABC'.indexOf(s.n) >= 0);
+  const C_JUNGMUN  = CAKE_STOPS.filter(s=>'DEF'.indexOf(s.n) >= 0);
+  const C_MOSEULPO = CAKE_STOPS.filter(s=>'IJK'.indexOf(s.n) >= 0);
+  drawCake('cakeMap1', C_SEOGWIPO);
+  drawCake('cakeMap2', C_JUNGMUN);
+  drawCake('cakeMap3', C_MOSEULPO);
 </script>
 <script>
   // ===== 플랜B · 잠수함 미탑승 · 우천 실내활동 =====
