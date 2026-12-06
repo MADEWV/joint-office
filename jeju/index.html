@@ -4,10 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>제주 1박 2일 · 12.06 – 12.07</title>
-<meta name="description" content="12월 7일 제주 2일차 — 대정 → 안덕 → 공항 동선 지도, 이동시간, 관람시간, 결제 금액 정리" />
+<meta name="description" content="12월 7일 제주 2일차 — 대정 → 안덕 → 공항 동선 지도, 점심 후보 6곳, 이동시간·관람시간·결제 금액 정리" />
 <meta name="robots" content="noindex, nofollow" />
 <meta property="og:title" content="제주 1박 2일 · 12.06 – 12.07" />
-<meta property="og:description" content="2일차 동선 지도와 이동시간·결제 금액 정리" />
+<meta property="og:description" content="2일차 동선 지도와 점심 추천 6곳, 이동시간·결제 금액 정리" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
   :root{
@@ -122,6 +122,115 @@
   .notes li{font-size:13px;color:#39474d;margin-bottom:8px;}
   .notes li b{color:var(--ink);}
 
+  /* ===== 2일차 점심 ===== */
+  .lunch{margin-top:36px;scroll-margin-top:14px;}
+  .ln-badge{
+    display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.14em;
+    color:#a94a35;background:#fdf0ec;border:1px solid #f2d9d1;
+    padding:3px 9px;border-radius:999px;margin-bottom:8px;
+  }
+  .lunch h2{margin:0;font-size:21px;letter-spacing:-.025em;font-weight:800;}
+  .ln-intro{margin:7px 0 13px;font-size:13px;color:var(--ink-soft);word-break:keep-all;}
+  .ln-intro b{color:var(--ink);}
+  .ln-map{height:300px;margin:0 0 4px;}
+  .ln-legend{margin:10px 2px 0;font-size:11.5px;color:#8a9498;line-height:1.95;word-break:keep-all;}
+  .ln-legend .sw{
+    display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;
+    font-size:10px;font-weight:800;margin-right:4px;vertical-align:-3px;background:#fff;
+  }
+  .ln-legend .sw.c1{border:2px solid var(--coral);color:#a94a35;}
+  .ln-legend .sw.c2{border:2px solid var(--sea);color:var(--sea-deep);}
+  .ln-legend .sw.ref{border:1.5px solid #8a9498;background:#f6f4ef;color:#5b6b73;font-size:9px;margin-right:0;}
+  .ln-legend .gap{display:inline-block;width:9px;}
+
+  .case{margin-top:24px;}
+  .case-box{
+    background:#fff;border:1px solid var(--line);border-left:4px solid var(--coral);
+    border-radius:14px;padding:12px 13px;box-shadow:0 2px 6px rgba(31,42,48,.04);
+  }
+  .case.c2 .case-box{border-left-color:var(--sea);}
+  .case-kicker{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+  .case-tag{
+    font-size:10.5px;font-weight:800;letter-spacing:.1em;padding:2px 8px;border-radius:999px;
+    background:#fdf0ec;color:#a94a35;
+  }
+  .case.c2 .case-tag{background:#e9f4f7;color:var(--sea-deep);}
+  .case-box h3{margin:0;font-size:16px;letter-spacing:-.02em;font-weight:800;word-break:keep-all;}
+  .case-box .why{margin:6px 0 0;font-size:12.5px;color:var(--ink-soft);word-break:keep-all;}
+  .route{
+    list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px;
+    margin:10px 0 0;padding:9px 10px;background:#fbf9f4;border:1px dashed var(--line);border-radius:11px;
+  }
+  .route li{font-size:11.5px;font-weight:700;color:#39474d;white-space:nowrap;}
+  .route li b{font-variant-numeric:tabular-nums;color:var(--sea-deep);margin-right:3px;font-weight:800;}
+  .route li.ar{color:#c3baab;font-weight:600;}
+  .route li.hl{background:#fdeeea;color:#a94a35;border-radius:6px;padding:1px 6px;}
+  .route li.hl b{color:#a94a35;}
+
+  .rlist{display:grid;gap:9px;margin-top:11px;}
+  .r-card{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px;
+    box-shadow:0 2px 6px rgba(31,42,48,.04);
+  }
+  .r-card h4{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35;word-break:keep-all;}
+  .r-card h4 .ltr{
+    display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;
+    border-radius:50%;border:2px solid var(--coral);color:#a94a35;
+    font-size:10.5px;font-weight:800;margin-right:6px;vertical-align:1px;
+  }
+  .case.c2 .r-card h4 .ltr{border-color:var(--sea);color:var(--sea-deep);}
+  .r-card h4 small{display:block;margin-top:2px;font-weight:600;font-size:11.5px;color:var(--ink-soft);}
+  .rchips{display:flex;flex-wrap:wrap;gap:4px;margin:7px 0 0;}
+  .tag.drive{background:#eef2f5;color:#47606b;}
+  .tag.ok{background:#e8f5ee;color:#1f6b46;}
+  .r-card .row{display:flex;gap:8px;margin:6px 0 0;font-size:12px;color:var(--ink-soft);line-height:1.5;word-break:keep-all;}
+  .r-card .row .lb{flex:0 0 34px;font-weight:800;color:#9aa3a6;font-size:10.5px;letter-spacing:.04em;padding-top:2px;}
+  .r-card .row .vl{flex:1;min-width:0;}
+  .r-card .row .vl b{color:var(--won);font-weight:800;}
+  .dim{color:#9aa3a6;}
+  .r-card .memo{
+    margin:9px 0 0;padding-top:8px;border-top:1px dashed var(--line);
+    font-size:12.5px;color:#2b3a41;line-height:1.55;word-break:keep-all;
+  }
+  .r-acts{display:flex;gap:7px;margin-top:10px;}
+  .r-acts a{
+    flex:1;text-align:center;font-size:12px;font-weight:800;text-decoration:none;
+    padding:8px 0;border-radius:9px;
+  }
+  .r-acts a.gomap{background:var(--sea);color:#fff;}
+  .r-acts a.tel{background:#f4f2ec;color:#5b6b73;}
+  .r-acts a:active{opacity:.65;}
+  .ln-pick{
+    margin:18px 0 0;padding:12px 13px;background:#f2f9fb;border:1px solid #d7eaef;border-radius:12px;
+    font-size:12.5px;color:#2b3a41;line-height:1.75;word-break:keep-all;
+  }
+  .ln-pick b{color:var(--sea-deep);}
+  .ln-pick ul{margin:7px 0 0;padding-left:15px;}
+  .ln-pick li{margin-bottom:4px;}
+  .jump{
+    display:inline-block;margin-top:6px;font-size:11.5px;font-weight:700;
+    color:var(--sea-deep);text-decoration:none;border-bottom:1px dashed #b6d5dc;
+  }
+
+  /* ===== 지도 핀 (타임라인·점심 공통) ===== */
+  .pin{
+    width:24px;height:24px;border-radius:50%;background:#fff;border:2.5px solid var(--sea);
+    color:var(--sea-deep);font-size:11.5px;font-weight:800;display:flex;align-items:center;
+    justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,.28);
+  }
+  .pin.food{border-color:var(--coral);color:#a94a35;}
+  .pin.end{border-color:#124b57;background:#124b57;color:#fff;}
+  .pin.c1{border-color:var(--coral);color:#a94a35;}
+  .pin.c2{border-color:var(--sea);color:var(--sea-deep);}
+  .pin.ref{
+    width:20px;height:20px;border-width:1.5px;border-color:#8a9498;background:#f6f4ef;
+    color:#5b6b73;font-size:9px;letter-spacing:-.02em;
+  }
+  .leaflet-popup-content{font-family:inherit;font-size:12.5px;margin:9px 11px;line-height:1.5;}
+  .leaflet-popup-content b{font-size:13px;}
+  .leaflet-popup-content .popay{display:block;margin-top:4px;color:var(--won);font-weight:700;}
+  .leaflet-container{background:#e9eef0;font-family:inherit;}
+
   /* ===== 의견 남기기 (비서실 연동) ===== */
   .talk{
     margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:18px;
@@ -212,7 +321,8 @@
         <div class="box">
           <h3>점심 식사 <small>동광리 일대</small></h3>
           <p><span class="tag move">이동 16분</span><span class="tag food">식사 45분</span>아트서커스까지 2분이라 공연 시간에 안전해요</p>
-          <p class="pay"><span class="tag money">현장 결제</span>식당은 아직 미정</p>
+          <p class="pay"><span class="tag money">현장 결제</span>점심 후보 6곳 중 한 곳</p>
+          <a class="jump" href="#lunch">동선별 점심 추천 보기 ↓</a>
         </div>
       </li>
       <li>
@@ -248,6 +358,148 @@
     </ul>
   </section>
 
+  <!-- ================= 2일차 점심 ================= -->
+  <section class="lunch" id="lunch">
+    <span class="ln-badge">DAY 2 · LUNCH</span>
+    <h2>2일차 점심 — 경우의 수 2가지</h2>
+    <p class="ln-intro">
+      동선을 <b>박물관 먼저</b>로 잡으면 점심은 그 뒤(모슬포·사계·무릉), <b>점심 먼저</b>로 잡으면 박물관 앞(사계·상창·동광)에서 먹게 됩니다.
+      아래 6곳 모두 <b>12/7(월) 영업 확인</b>했어요. 둘 중 한 동선만 고르고, 그 안에서 한 곳만 고르면 됩니다.
+    </p>
+
+    <div class="map ln-map" id="mapLunch"></div>
+    <p class="ln-legend">
+      <span class="sw c1">A</span>경우 1 (A·B·C)<span class="gap"></span>
+      <span class="sw c2">D</span>경우 2 (D·E·F)<span class="gap"></span>
+      <span class="sw ref">숙</span><span class="sw ref">박</span><span class="sw ref">서</span> 숙소·박물관·아트서커스
+    </p>
+
+    <!-- ---------- 경우의 수 1 ---------- -->
+    <div class="case c1">
+      <div class="case-box">
+        <div class="case-kicker">
+          <span class="case-tag">경우 1</span>
+          <h3>숙소 체크아웃 → 점심 → 건강과 성 박물관</h3>
+        </div>
+        <p class="why">11시에 나와 바로 먹고, 소화시키면서 박물관으로 갑니다. 오픈 직후라 웨이팅이 적어요.</p>
+        <ul class="route">
+          <li><b>11:00</b>체크아웃</li><li class="ar">→</li>
+          <li><b>11:10~11:25</b>식당 도착</li><li class="ar">→</li>
+          <li><b>12:15</b>출발</li><li class="ar">→</li>
+          <li><b>12:35</b>박물관</li><li class="ar">→</li>
+          <li><b>13:45</b>관람 후 이동</li><li class="ar">→</li>
+          <li class="hl"><b>14:00</b>도착 · 14:30 공연</li>
+        </ul>
+      </div>
+
+      <div class="rlist">
+        <article class="r-card">
+          <h4><span class="ltr">A</span>옥돔식당<small>모슬포 · 보말전복손칼국수 한 메뉴</small></h4>
+          <p class="rchips"><span class="tag food">월 11:00~15:00/16:00</span><span class="tag">수 휴무</span><span class="tag drive">숙소에서 차 10분</span><span class="tag ok">주차 편함</span></p>
+          <div class="row"><span class="lb">주소</span><span class="vl">제주 서귀포시 대정읍 신영로36번길 62 <span class="dim">(하모리 1067-23)</span></span></div>
+          <div class="row"><span class="lb">메뉴</span><span class="vl">보말전복손칼국수 <b>12,000원</b> — 단일 메뉴라 고민 없이 두 그릇</span></div>
+          <p class="memo">11:00 오픈이라 11:10~11:25 도착이면 기다림 없이 바로 식사. 옆 공터 주차가 편하고, 비 오는 날 따뜻한 국물이 좋아요.</p>
+          <div class="r-acts">
+            <a class="gomap" href="https://maps.google.com/?cid=11735871450258877430" target="_blank" rel="noopener">지도 열기</a>
+            <a class="tel" href="tel:0647948833">전화 064-794-8833</a>
+          </div>
+        </article>
+
+        <article class="r-card">
+          <h4><span class="ltr">B</span>춘미향식당<small>사계리 · 제주 향토 정식·두루치기</small></h4>
+          <p class="rchips"><span class="tag food">월 11:30~21:00</span><span class="tag">브레이크 14:00/15:00~17:00</span><span class="tag">수 휴무</span></p>
+          <div class="row"><span class="lb">주소</span><span class="vl">제주 서귀포시 안덕면 산방로 378 <span class="dim">(사계리 2820-4)</span></span></div>
+          <div class="row"><span class="lb">메뉴</span><span class="vl">춘미향정식 <b>22,000원</b>(고기+옥돔튀김+성게전복미역국) · 흑돼지두루치기 <b>12,000원</b> · 갈치조림 소 45,000원</span></div>
+          <p class="memo">11:30 오픈이라 11:25 도착이면 5분 정도만 기다리면 돼요. 사계리에서 가장 든든한 한 상인데, 정식은 나오는 데 시간이 걸려 12:15 출발 시각은 지켜 주세요.</p>
+          <div class="r-acts">
+            <a class="gomap" href="https://maps.google.com/?cid=18144083580427163332" target="_blank" rel="noopener">지도 열기</a>
+            <a class="tel" href="tel:0647945558">전화 064-794-5558</a>
+          </div>
+        </article>
+
+        <article class="r-card">
+          <h4><span class="ltr">C</span>제주고로 무릉본점<small>무릉리 · 퓨전일식·크림우동·덮밥</small></h4>
+          <p class="rchips"><span class="tag food">월 11:00/11:30~15:30</span><span class="tag">화·수 휴무</span><span class="tag warn">캐치테이블 예약 권장</span></p>
+          <div class="row"><span class="lb">주소</span><span class="vl">제주 서귀포시 대정읍 서삼중로 94 <span class="dim">(무릉리 2892-1)</span></span></div>
+          <div class="row"><span class="lb">메뉴</span><span class="vl">새우크림우동 <b>15,000원</b> · 차돌박이우동 13,000원 · 고로덮밥 17,000원</span></div>
+          <p class="memo">해산물·생선 회가 부담스러울 때 좋은 깔끔한 우동 쪽. 인기라 캐치테이블 예약을 걸어 두면 도착 즉시 앉아요.</p>
+          <div class="r-acts">
+            <a class="gomap" href="https://maps.google.com/?cid=1599187904889271299" target="_blank" rel="noopener">지도 열기</a>
+            <a class="tel" href="tel:0647949080">전화 064-794-9080</a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- ---------- 경우의 수 2 ---------- -->
+    <div class="case c2">
+      <div class="case-box">
+        <div class="case-kicker">
+          <span class="case-tag">경우 2</span>
+          <h3>건강과 성 박물관 → 점심 → 제주아트서커스</h3>
+        </div>
+        <p class="why">11시에 박물관부터 보고, 나오는 길목에서 점심. 세 곳 모두 박물관→서커스 사이에 있어 우회가 없어요.</p>
+        <ul class="route">
+          <li><b>11:00</b>체크아웃</li><li class="ar">→</li>
+          <li><b>11:32</b>박물관 도착</li><li class="ar">→</li>
+          <li><b>12:40</b>관람 종료</li><li class="ar">→</li>
+          <li><b>12:45~12:55</b>식당 도착</li><li class="ar">→</li>
+          <li><b>13:45</b>출발</li><li class="ar">→</li>
+          <li class="hl"><b>13:55</b>도착 · 14:30 공연</li>
+        </ul>
+      </div>
+
+      <div class="rlist">
+        <article class="r-card">
+          <h4><span class="ltr">D</span>달팽이식당<small>창천리/감산리 · 청국장 &amp; 직화불고기</small></h4>
+          <p class="rchips"><span class="tag food">월 11:00~15:30</span><span class="tag">라스트오더 15:00</span><span class="tag">금 휴무</span><span class="tag ok">박물관 바로 옆</span></p>
+          <div class="row"><span class="lb">주소</span><span class="vl">제주 서귀포시 안덕면 일주서로 1322-1</span></div>
+          <div class="row"><span class="lb">메뉴</span><span class="vl">청국장 &amp; 석쇠구이 한상 <b>17,000원</b> — 2인 이상 단일 메뉴(비빔밥+직화불고기+청국장)</span></div>
+          <p class="memo">박물관에서 가장 가까워 12:40에 나오면 12:45 도착이 가능. 몸이 차가워졌을 때 청국장이 잘 맞아요.</p>
+          <div class="r-acts">
+            <a class="gomap" href="https://maps.google.com/?cid=7344917006953040806" target="_blank" rel="noopener">지도 열기</a>
+            <a class="tel" href="tel:0647923842">전화 064-792-3842</a>
+          </div>
+        </article>
+
+        <article class="r-card">
+          <h4><span class="ltr">E</span>콩이네두부<small>상창리 · 박물관→서커스 길목 가성비 집밥</small></h4>
+          <p class="rchips"><span class="tag food">월 10:30~21:00</span><span class="tag">일 휴무</span><span class="tag ok">6곳 중 가장 저렴</span></p>
+          <div class="row"><span class="lb">주소</span><span class="vl">제주 서귀포시 안덕면 한창로 137 <span class="dim">(상창리 625-7)</span></span></div>
+          <div class="row"><span class="lb">메뉴</span><span class="vl">콩이네정식 <b>10,000원</b>(제육+두부부침+국 · 2인 이상) · 고등어정식 13,000원 · 순두부/김치찌개 10,000원</span></div>
+          <p class="memo">문을 일찍 열어 12:45 도착이면 대기 없이 들어가기 좋아요. 비 오는 날 속 편한 가성비 한식.</p>
+          <div class="r-acts">
+            <a class="gomap" href="https://maps.google.com/?cid=18291495526412427707" target="_blank" rel="noopener">지도 열기</a>
+            <a class="tel" href="tel:0647940236">전화 064-794-0236</a>
+          </div>
+        </article>
+
+        <article class="r-card">
+          <h4><span class="ltr">F</span>전원일기 동광점<small>동광리 · 아트서커스 코앞 흑돼지 쌈밥</small></h4>
+          <p class="rchips"><span class="tag food">월 09:30~21:00</span><span class="tag ok">연중무휴</span><span class="tag drive">서커스까지 차 2분</span></p>
+          <div class="row"><span class="lb">주소</span><span class="vl">제주 서귀포시 안덕면 동광리 533-3</span></div>
+          <div class="row"><span class="lb">메뉴</span><span class="vl">전원일기 쌈밥 <b>13,000원</b> — 모듬쌈+흑돼지 수육+고등어조림+강된장+계란찜</span></div>
+          <p class="memo">아트서커스 바로 옆이라 식사 후 이동 부담이 사실상 0. 공연 시간이 마음에 걸릴 때 가장 안전한 선택이에요.</p>
+          <div class="r-acts">
+            <a class="gomap" href="https://maps.google.com/?cid=2460900938739336417" target="_blank" rel="noopener">지도 열기</a>
+            <a class="tel" href="tel:0647635060">전화 064-763-5060</a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="ln-pick">
+      <b>빠르게 고르기</b>
+      <ul>
+        <li><b>해산물·회가 부담되면</b> → 제주고로(C, 크림우동) 또는 콩이네두부(E, 집밥)</li>
+        <li><b>비 오는 날 따뜻한 국물</b> → 옥돔식당(A, 칼국수) · 달팽이식당(D, 청국장) · 콩이네두부(E, 찌개)</li>
+        <li><b>2인 가성비</b> → 콩이네두부(E, 1인 1만 원대)</li>
+        <li><b>공연 시간이 걸리면</b> → 전원일기 동광점(F, 아트서커스 바로 옆)</li>
+        <li><b>제주 향토 한 상으로 제대로</b> → 춘미향식당(B) · 달팽이식당(D)</li>
+      </ul>
+    </div>
+  </section>
+
   <!-- ================= NOTES ================= -->
   <section class="notes">
     <h2>가기 전에 챙길 것</h2>
@@ -258,7 +510,7 @@
       <li><b>헬로키티 아일랜드</b> — 09:00~18:00(입장 마감 17:00), 연중무휴, 주차 무료. 현장 1인 16,000원 → <b>NOL 온라인 1인 13,500원</b>. 12/7은 15:40 도착이라 마감까지 1시간 20분 여유.</li>
       <li><b>제주아트서커스</b> — 동절기 공연이 14:30 한 타임. 14:00까지 도착, 기상·인원에 따라 취소될 수 있어 당일 064-794-4444 확인. 투어패스로 무료입장(현장 교환).</li>
       <li><b>제주투어패스 48시간권 23,900원/인</b>(2인 47,800원) — 2일차엔 제주아트서커스 무료입장으로 써요. 첫 사용부터 48시간.</li>
-      <li><b>점심</b> — 13:00 동광리 일대, 아트서커스까지 차 2분이라 14:00 도착에 안전해요. 식당은 아직 미정.</li>
+      <li><b>점심</b> — 동선 두 가지에 맞춰 후보 6곳을 골라 뒀어요(모두 12/7 월 영업 확인). 박물관 먼저면 모슬포·사계·무릉, 점심 먼저면 사계·상창·동광. <a class="jump" href="#lunch">점심 추천 보기 ↓</a></li>
       <li><b>렌터카 반납</b> — 18:00까지 공항 반납, 셔틀로 터미널까지 10분. 19:20 탑승(BX8970)이라 반납 후 저녁을 먹어도 여유가 있어요.</li>
       <li><b>티켓·체험 예상 금액(2인)</b> — 투어패스 47,800 + 박물관 22,500 + 헬로키티 27,000 = <b>97,300원</b>(아트서커스는 투어패스 무료). 숙소·렌터카·주유·식사는 별도.</li>
     </ul>
@@ -334,6 +586,53 @@
   }
 
   draw('map2', STOPS.day2, ROUTE.day2);
+
+  // ===== 2일차 점심 후보 6곳 + 기준점 3곳 =====
+  const LUNCH = [
+    {n:"A", lat:33.2199308, lng:126.2490365, name:"옥돔식당", note:"경우 1 · 모슬포 · 보말전복손칼국수 12,000원", cls:"c1"},
+    {n:"B", lat:33.231575,  lng:126.296295,  name:"춘미향식당", note:"경우 1 · 사계리 · 향토정식 22,000원", cls:"c1"},
+    {n:"C", lat:33.2711473, lng:126.2025341, name:"제주고로 무릉본점", note:"경우 1 · 무릉리 · 새우크림우동 15,000원", cls:"c1"},
+    {n:"D", lat:33.2659012, lng:126.3719487, name:"달팽이식당", note:"경우 2 · 창천리 · 청국장 한상 17,000원", cls:"c2"},
+    {n:"E", lat:33.2747392, lng:126.3624982, name:"콩이네두부", note:"경우 2 · 상창리 · 콩이네정식 10,000원", cls:"c2"},
+    {n:"F", lat:33.3099717, lng:126.3460937, name:"전원일기 동광점", note:"경우 2 · 동광리 · 쌈밥 13,000원", cls:"c2"}
+  ];
+  const LUNCH_BASE = [
+    {n:"숙", lat:33.2749, lng:126.1725, name:"도구리 3083 (숙소)", note:"11:00 체크아웃"},
+    {n:"박", lat:33.2549, lng:126.3467, name:"건강과 성 박물관", note:"09:00~18:00 · 입장 마감 17:00"},
+    {n:"서", lat:33.3144, lng:126.3448, name:"제주아트서커스", note:"14:30 공연 · 14:00 도착", dy:20}
+  ];
+
+  function drawLunch(id, pins, bases){
+    const map = L.map(id, {scrollWheelZoom:false, zoomControl:true, attributionControl:true});
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom:18,
+      attribution:'&copy; OpenStreetMap'
+    }).addTo(map);
+
+    const pts = [];
+
+    bases.forEach(b=>{
+      const icon = L.divIcon({className:'', html:'<div class="pin ref">'+b.n+'</div>', iconSize:[20,20], iconAnchor:[10, 10 + (b.dy || 0)]});
+      L.marker([b.lat,b.lng], {icon, title:b.name, zIndexOffset:-200}).addTo(map)
+        .bindPopup('<b>'+b.name+'</b><br>'+b.note);
+      pts.push([b.lat,b.lng]);
+    });
+
+    pins.forEach(p=>{
+      const icon = L.divIcon({className:'', html:'<div class="pin '+p.cls+'">'+p.n+'</div>', iconSize:[24,24], iconAnchor:[12,12]});
+      const mk = L.marker([p.lat,p.lng], {icon, title:p.name, zIndexOffset:200}).addTo(map)
+        .bindPopup('<b>'+p.n+'. '+p.name+'</b><br>'+p.note);
+      mk.on('click', ()=>{ map.flyTo([p.lat,p.lng], Math.max(map.getZoom(), 13), {duration:.6}); });
+      pts.push([p.lat,p.lng]);
+    });
+
+    map.fitBounds(L.latLngBounds(pts), {padding:[28,28]});
+    setTimeout(()=>map.invalidateSize(), 250);
+    return map;
+  }
+
+  drawLunch('mapLunch', LUNCH, LUNCH_BASE);
 </script>
 <script>
   // ===== 여자친구 의견 → 합동 비서실 대화방 =====
