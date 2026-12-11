@@ -7,6 +7,7 @@
    - 배치: 대표실 1(서호 님) · 후추 전용 데스크 1(넓은 팀장 책상) ·
            칸막이(파티션)로 나뉜 개별 큐비클 좌석(뮤즈·키링·배추 등)
    - 라운지·자유 AI 좌석·회의실 이동은 없다. 모든 멤버는 자기 의자에 고정.
+     책상은 언제나 의자 아래(앞)에 있고, 캐릭터는 그 책상·모니터를 내려다본다.
      상태(working/idle/meeting/rest/offline)는 말풍선·상태등·표정으로만 표현한다.
    - 기존 members/{id} 스키마(zone·status·message)와 호환:
      은퇴한 구역(flex·lounge·meeting …)이 들어와도 자리를 잃거나 움직이지 않는다.
@@ -32,14 +33,15 @@ const ZONE_IDS = Object.keys(ZONE_LABELS);
    areas : 바닥 구역(대표실·후추 데스크·오픈 오피스). open:true 는 벽 없이 트인 구역
    doors : [구역, 면, 위치(0~1), 폭]
    glass : 유리벽으로 마감할 면
-   cubicles : 칸막이 큐비클 상자와 책상 방향(top=책상이 위쪽 / bottom=아래쪽)
+   cubicles : 칸막이 큐비클 상자 (책상은 항상 상자 아래쪽, 의자는 그 위——
+              모두 책상·모니터를 마주 보고 앉는다)
    nook / strip : 복사·비품 코너, 창가 수납 가구 띠              */
 const LAYOUTS = {
   wide: {
     w: 1000, h: 800,
     areas: [
-      { id: "ceo",   label: "대표실",     x: 0,   y: 0,   w: 330,  h: 300, floor: "wood" },
-      { id: "huchu", label: "후추 데스크", x: 330, y: 0,   w: 670,  h: 300, floor: "wood" },
+      { id: "ceo",   label: "대표실",     x: 0,   y: 0,   w: 590,  h: 300, floor: "woodDark" },
+      { id: "huchu", label: "후추 데스크", x: 590, y: 0,   w: 410,  h: 300, floor: "wood" },
       { id: "open",  label: "오픈 오피스", x: 0,   y: 300, w: 1000, h: 500, floor: "carpet", open: true }
     ],
     doors: [
@@ -65,8 +67,8 @@ const LAYOUTS = {
   square: {
     w: 1000, h: 960,
     areas: [
-      { id: "ceo",   label: "대표실",     x: 0,   y: 0,   w: 330,  h: 330, floor: "wood" },
-      { id: "huchu", label: "후추 데스크", x: 330, y: 0,   w: 670,  h: 330, floor: "wood" },
+      { id: "ceo",   label: "대표실",     x: 0,   y: 0,   w: 590,  h: 330, floor: "woodDark" },
+      { id: "huchu", label: "후추 데스크", x: 590, y: 0,   w: 410,  h: 330, floor: "wood" },
       { id: "open",  label: "오픈 오피스", x: 0,   y: 330, w: 1000, h: 630, floor: "carpet", open: true }
     ],
     doors: [
@@ -93,8 +95,8 @@ const LAYOUTS = {
   tall: {
     w: 780, h: 1040,
     areas: [
-      { id: "ceo",   label: "대표실",     x: 0, y: 0,   w: 780, h: 270, floor: "wood" },
-      { id: "huchu", label: "후추 데스크", x: 0, y: 270, w: 780, h: 300, floor: "wood" },
+      { id: "ceo",   label: "대표실",     x: 0, y: 0,   w: 780, h: 330, floor: "woodDark" },
+      { id: "huchu", label: "후추 데스크", x: 0, y: 330, w: 780, h: 240, floor: "wood" },
       { id: "open",  label: "오픈 오피스", x: 0, y: 570, w: 780, h: 470, floor: "carpet", open: true }
     ],
     doors: [
@@ -167,14 +169,15 @@ function rgba(hex, a) {
 /* 가구 그리기 프리미티브 ------------------------------------- */
 function drawDesk(ctx, x, y, w, h, tone = "wood") {
   const light = tone === "white";
-  fillRR(ctx, x + 2, y + 5, w, h, 6, "rgba(80,58,36,.13)");
+  const exec = tone === "exec";
+  fillRR(ctx, x + 2, y + 5, w, h, 6, "rgba(80,58,36,.15)");
   const g = ctx.createLinearGradient(0, y, 0, y + h);
-  g.addColorStop(0, light ? C.deskLight1 : C.deskTop1);
-  g.addColorStop(1, light ? C.deskLight2 : C.deskTop2);
-  fillRR(ctx, x, y, w, h, 6, g, light ? C.deskLightEdge : C.deskEdge, 1.2);
+  if (exec) { g.addColorStop(0, "#b1855a"); g.addColorStop(1, "#8f6742"); }
+  else { g.addColorStop(0, light ? C.deskLight1 : C.deskTop1); g.addColorStop(1, light ? C.deskLight2 : C.deskTop2); }
+  fillRR(ctx, x, y, w, h, 6, g, exec ? "#6f4d30" : (light ? C.deskLightEdge : C.deskEdge), 1.3);
   ctx.fillStyle = "rgba(255,255,255,.30)";
   ctx.fillRect(x + 4, y + 2.5, w - 8, 2);
-  ctx.fillStyle = light ? "rgba(150,143,128,.22)" : "rgba(150,110,66,.30)";
+  ctx.fillStyle = exec ? "rgba(60,40,24,.35)" : (light ? "rgba(150,143,128,.22)" : "rgba(150,110,66,.30)");
   ctx.fillRect(x + 4, y + h - 3.5, w - 8, 2);
 }
 function drawMonitor(ctx, x, y, w, h) {
@@ -460,95 +463,122 @@ export class OfficeMap {
     return s;
   }
 
-  /* 대표실 — 서호 님 전용 */
+  /* 대표실 — 서호 님 전용 (후추 데스크보다 확실히 큰 방·책상·러그) */
   furnCeo(R) {
     const cx = R.x + R.w * 0.5;
-    const dw = Math.min(R.w * 0.74, 300);
-    const dh = Math.min(R.h * 0.22, 74);
+    // 의자가 위(창가 쪽), 책상이 그 아래 — 앉아서 모니터를 내려다보는 구도
+    const chairY = R.y + R.h * 0.34;
+    const dw = Math.min(R.w * 0.68, 420);
+    const dh = Math.min(R.h * 0.25, 78);
     const dx = cx - dw / 2;
-    const dy = R.y + R.h * 0.30;
-    const chairY = dy + dh + CHAIR_INSET;
+    const dy = chairY + CHAIR_INSET;
 
+    // 큰 사각 러그 + 이중 테두리 (격식 있는 대표실)
+    const rugW = Math.min(R.w * 0.86, dw + 120), rugH = R.h * 0.60;
+    const rugX = cx - rugW / 2, rugY = R.y + R.h * 0.24;
     this.decals.push({ draw: ctx => {
-      fillRR(ctx, cx - dw * 0.62, R.y + R.h * 0.20, dw * 1.24, R.h * 0.52, 12, C.rug, C.rugEdge, 1.4);
-      fillRR(ctx, cx - dw * 0.62 + 8, R.y + R.h * 0.20 + 8, dw * 1.24 - 16, R.h * 0.52 - 16, 8,
-        "rgba(255,255,255,.22)");
+      fillRR(ctx, rugX, rugY, rugW, rugH, 12, C.rug, C.rugEdge, 1.6);
+      fillRR(ctx, rugX + 7, rugY + 7, rugW - 14, rugH - 14, 9,
+        "rgba(255,255,255,.30)", "rgba(214,186,148,.55)", 1);
+      fillRR(ctx, rugX + 13, rugY + 13, rugW - 26, rugH - 26, 7, "rgba(244,231,210,.55)");
     }});
 
     this.addItem(ctx => {
-      drawDesk(ctx, dx, dy, dw, dh, "wood");
-      drawMonitor(ctx, dx + dw * 0.10, dy + dh * 0.20, dw * 0.30, dh * 0.44);
-      drawMonitor(ctx, dx + dw * 0.60, dy + dh * 0.20, dw * 0.30, dh * 0.44);
-      drawKeyboard(ctx, cx - dw * 0.16, dy + dh * 0.74, dw * 0.32, dh * 0.14);
-      drawMug(ctx, dx + dw * 0.07, dy + dh * 0.80, Math.min(7, dh * 0.13));
+      drawDesk(ctx, dx, dy, dw, dh, "exec");
+      // 가죽 책상 패드 위에 듀얼 모니터·키보드
+      fillRR(ctx, cx - dw * 0.40, dy + dh * 0.30, dw * 0.80, dh * 0.62, 4,
+        "rgba(58,72,64,.26)", "rgba(40,52,46,.30)", 1);
+      drawMonitor(ctx, dx + dw * 0.12, dy + dh * 0.56, dw * 0.28, dh * 0.40);
+      drawMonitor(ctx, dx + dw * 0.60, dy + dh * 0.56, dw * 0.28, dh * 0.40);
+      drawKeyboard(ctx, cx - dw * 0.16, dy + dh * 0.14, dw * 0.32, dh * 0.15);
+      drawMug(ctx, dx + dw * 0.07, dy + dh * 0.16, Math.min(7, dh * 0.13));
+      // 서류 트레이
+      fillRR(ctx, dx + dw * 0.86, dy + dh * 0.14, dw * 0.09, dh * 0.26, 1.5,
+        "#f6ecd9", "#d5c3a2", 0.8);
     });
     this.addSolid(dx, dy, dw, dh);
 
-    this.addItem(ctx => drawChair(ctx, cx, chairY, Math.min(28, R.w * 0.09), "#7d6b58", "up"));
-    this.addSeat("ceo", cx, chairY, "up", "ceo-chair",
-      { x: dx + dw - 68, y: dy + dh - 15, w: 58, h: 11 },
-      { x: cx + 17, y: chairY + 10 });
+    // 대표 의자 — 큰 가죽 의자 (책상을 마주 봄)
+    this.addItem(ctx => drawChair(ctx, cx, chairY, Math.min(32, R.w * 0.09), "#6f5a45", "down"));
+    this.addSeat("ceo", cx, chairY, "down", "ceo-chair",
+      { x: dx + dw - 78, y: dy + dh - 15, w: 68, h: 11 },
+      { x: cx + 21, y: chairY - 10 });
 
-    // 책장 · 화분 · 방문객 의자
-    const sw = Math.min(30, R.w * 0.10), sh = R.h * 0.34;
-    this.addItem(ctx => drawShelf(ctx, R.x + 14, R.y + R.h * 0.26, sw, sh));
-    this.addSolid(R.x + 14, R.y + R.h * 0.26, sw, sh);
+    // 책장 · 화분 · 방문객 의자 2 · 사이드 테이블
+    const sw = Math.min(32, R.w * 0.10), sh = R.h * 0.36;
+    this.addItem(ctx => drawShelf(ctx, R.x + 16, R.y + R.h * 0.26, sw, sh));
+    this.addSolid(R.x + 16, R.y + R.h * 0.26, sw, sh);
 
+    const gs = Math.min(22, R.w * 0.07);
+    const gy = R.y + R.h * 0.88;
     this.addItem(ctx => {
-      drawPlant(ctx, R.x + R.w - 26, R.y + R.h - 32, Math.min(16, R.w * 0.05) + 4);
-      const gs = Math.min(21, R.w * 0.07);
-      drawChair(ctx, R.x + R.w * 0.30, R.y + R.h * 0.86, gs, "#a9a294", "up");
-      drawChair(ctx, R.x + R.w * 0.46, R.y + R.h * 0.86, gs, "#a9a294", "up");
+      drawPlant(ctx, R.x + R.w - 28, R.y + R.h - 34, Math.min(17, R.w * 0.05) + 4);
+      // 방문객 의자 2개 — 대표 책상을 마주 보도록(등받이가 아래쪽)
+      drawChair(ctx, R.x + R.w * 0.30, gy, gs, "#a9a294", "up");
+      drawChair(ctx, R.x + R.w * 0.44, gy, gs, "#a9a294", "up");
+      // 사이드 테이블
+      const tx = R.x + R.w * 0.79, ty = gy + 2;
+      ctx.beginPath(); ctx.ellipse(tx, ty, 13, 11, 0, 0, 7);
+      ctx.fillStyle = "rgba(70,55,40,.13)"; ctx.fill();
+      ctx.beginPath(); ctx.ellipse(tx, ty - 1, 12, 10, 0, 0, 7);
+      ctx.fillStyle = "#c9a87c"; ctx.fill();
+      ctx.strokeStyle = "#9c7a52"; ctx.lineWidth = 1; ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(tx, ty - 1, 5, 4, 0, 0, 7);
+      ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.fill();
     });
-    this.addSolid(R.x + R.w - 38, R.y + R.h - 44, 24, 24);
+    this.addSolid(R.x + R.w - 40, R.y + R.h - 46, 26, 26);
+    this.addSolid(R.x + R.w * 0.79 - 14, gy - 10, 28, 24);
   }
 
-  /* 후추 데스크 — 과장·팀장급 넓은 책상 + 캣타워 */
+  /* 후추 데스크 — 팀장급 책상 + 캣타워 (대표실보다 작게) */
   furnHuchu(R) {
-    const cx = R.x + R.w * 0.47;
-    const dw = Math.min(R.w * 0.56, 400);
-    const dh = Math.min(R.h * 0.27, 84);
+    const cx = R.x + R.w * 0.46;
+    const dw = Math.min(R.w * 0.56, 300);
+    const dh = Math.min(R.h * 0.27, 80);
+    // 방이 낮으면(모바일 tall) 책상을 방 아래쪽에 붙여 캐릭터·말풍선 자리를 확보
+    const chairY = R.h < 270
+      ? R.y + R.h - dh - CHAIR_INSET - 20
+      : R.y + R.h * 0.40;
     const dx = cx - dw / 2;
-    const dy = R.y + R.h * 0.24;
-    const chairY = dy + dh + CHAIR_INSET;
+    const dy = chairY + CHAIR_INSET;
 
     this.decals.push({ draw: ctx => {
-      fillRR(ctx, dx - 26, dy - 14, dw + 52, dh + 96, 12, "#eef6f1", "#d5e7dd", 1.2);
-      fillRR(ctx, dx - 18, dy - 6, dw + 36, dh + 80, 8, "rgba(255,255,255,.34)");
+      fillRR(ctx, dx - 22, chairY - 26, dw + 44, dh + 82, 11, "#eef6f1", "#d5e7dd", 1.2);
+      fillRR(ctx, dx - 15, chairY - 19, dw + 30, dh + 68, 7, "rgba(255,255,255,.34)");
     }});
 
     this.addItem(ctx => {
       drawDesk(ctx, dx, dy, dw, dh, "wood");
-      drawMonitor(ctx, dx + dw * 0.07, dy + dh * 0.17, dw * 0.26, dh * 0.42);
-      drawMonitor(ctx, dx + dw * 0.37, dy + dh * 0.17, dw * 0.26, dh * 0.42);
-      drawKeyboard(ctx, cx - dw * 0.14, dy + dh * 0.72, dw * 0.28, dh * 0.15);
-      drawMug(ctx, dx + dw * 0.90, dy + dh * 0.74, Math.min(8, dh * 0.14));
+      drawMonitor(ctx, dx + dw * 0.07, dy + dh * 0.52, dw * 0.26, dh * 0.40);
+      drawMonitor(ctx, dx + dw * 0.37, dy + dh * 0.52, dw * 0.26, dh * 0.40);
+      drawKeyboard(ctx, cx - dw * 0.14, dy + dh * 0.12, dw * 0.28, dh * 0.15);
+      drawMug(ctx, dx + dw * 0.90, dy + dh * 0.14, Math.min(8, dh * 0.14));
       // 서류 트레이
-      fillRR(ctx, dx + dw * 0.68, dy + dh * 0.66, dw * 0.14, dh * 0.26, 1.5, "#f3e6cf", "#d3c1a2", 0.8);
+      fillRR(ctx, dx + dw * 0.68, dy + dh * 0.10, dw * 0.14, dh * 0.24, 1.5, "#f3e6cf", "#d3c1a2", 0.8);
       // 후추 스티커
       ctx.font = "700 9px 'Noto Sans KR',sans-serif";
       ctx.fillStyle = "#2f9e8f";
-      ctx.fillText("🐾", dx + dw * 0.06, dy + dh * 0.55);
+      ctx.fillText("🐾", dx + dw * 0.06, dy + dh * 0.36);
     });
     this.addSolid(dx, dy, dw, dh);
 
-    this.addItem(ctx => drawChair(ctx, cx, chairY, Math.min(28, R.w * 0.045), "#87a9a2", "up"));
-    this.addSeat("huchu", cx, chairY, "up", "huchu-chair",
+    this.addItem(ctx => drawChair(ctx, cx, chairY, Math.min(28, R.w * 0.045), "#87a9a2", "down"));
+    this.addSeat("huchu", cx, chairY, "down", "huchu-chair",
       { x: dx + dw - 74, y: dy + dh - 15, w: 58, h: 11 },
-      { x: cx + 17, y: chairY + 10 });
+      { x: cx + 19, y: chairY - 9 });
 
-    // 옆 서랍장
+    // 옆 서랍장 — 방 오른쪽 위 (캣타워와 겹치지 않게)
     const cw = Math.min(52, R.w * 0.09), chh = Math.min(96, R.h * 0.32);
-    this.addItem(ctx => drawCabinet(ctx, dx + dw + 12, dy + 6, cw, chh));
-    this.addSolid(dx + dw + 12, dy + 6, cw, chh);
+    this.addItem(ctx => drawCabinet(ctx, R.x + R.w - 28 - cw, R.y + 16, cw, chh));
+    this.addSolid(R.x + R.w - 28 - cw, R.y + 16, cw, chh);
 
     // 왼쪽 벽 책장
     const sw = Math.min(28, R.w * 0.045), sh = R.h * 0.40;
-    this.addItem(ctx => drawShelf(ctx, R.x + 16, R.y + R.h * 0.22, sw, sh));
-    this.addSolid(R.x + 16, R.y + R.h * 0.22, sw, sh);
+    this.addItem(ctx => drawShelf(ctx, R.x + 16, R.y + R.h * 0.20, sw, sh));
+    this.addSolid(R.x + 16, R.y + R.h * 0.20, sw, sh);
 
     // 캣타워 · 캣베드 · 밥그릇 코너
-    const tx = R.x + R.w - 68, ty = R.y + R.h - 80;
+    const tx = R.x + R.w - 68, ty = R.y + R.h - 58;
     this.addItem(ctx => {
       ctx.beginPath(); ctx.ellipse(tx - 58, ty + 16, 26, 16, 0, 0, 7);
       ctx.fillStyle = "rgba(232,205,176,.55)"; ctx.fill();
@@ -570,8 +600,8 @@ export class OfficeMap {
     this.addSolid(tx - 26, ty - 26, 52, 52);
 
     // 화분
-    this.addItem(ctx => drawPlant(ctx, R.x + R.w * 0.70, R.y + R.h - 34, Math.min(15, R.w * 0.03) + 4));
-    this.addSolid(R.x + R.w * 0.70 - 14, R.y + R.h - 48, 28, 28);
+    this.addItem(ctx => drawPlant(ctx, R.x + R.w * 0.14, R.y + R.h - 30, Math.min(15, R.w * 0.03) + 4));
+    this.addSolid(R.x + R.w * 0.14 - 14, R.y + R.h - 44, 28, 28);
   }
 
   /* 오픈 오피스 — 칸막이 큐비클 + 복사 코너 */
@@ -622,58 +652,53 @@ export class OfficeMap {
 
   addCubicle(c) {
     const t = PART_T;
-    const top = c.desk === "top";
     const dx = c.x + 10;
     const dw = c.w - 20;
     const dh = 48;
-    const dy = top ? c.y + 12 : c.y + c.h - 12 - dh;
+    const dy = c.y + c.h - 12 - dh;          // 책상은 칸의 아래쪽(복도 쪽)
     const cx = c.x + c.w / 2;
-    const chairY = top ? c.y + c.h - CHAIR_INSET : c.y + CHAIR_INSET;
-    const face = top ? "up" : "down";
+    const chairY = dy - CHAIR_INSET;        // 의자는 책상 위 — 앉아서 모니터를 내려다본다
+    const face = "down";
     const museDesk = c.zone === "muse";
 
-    // 칸막이: 뒤쪽 + 양옆 (앞쪽은 복도로 트여 있다)
+    // 칸막이: 뒤쪽(위) + 양옆 (앞쪽은 복도로 트여 있다)
     this.addItem(ctx => {
-      if (top) drawPartition(ctx, c.x, c.y, c.w, t);
-      else drawPartition(ctx, c.x, c.y + c.h - t, c.w, t);
+      drawPartition(ctx, c.x, c.y, c.w, t);
       drawPartition(ctx, c.x, c.y, t, c.h);
       drawPartition(ctx, c.x + c.w - t, c.y, t, c.h);
     });
     this.addSolid(c.x, c.y, t, c.h);
     this.addSolid(c.x + c.w - t, c.y, t, c.h);
-    if (top) this.addSolid(c.x, c.y, c.w, t);
-    else this.addSolid(c.x, c.y + c.h - t, c.w, t);
+    this.addSolid(c.x, c.y, c.w, t);
 
     // 책상(화이트 톤) + 모니터 + 소품
     this.addItem(ctx => {
       drawDesk(ctx, dx, dy, dw, dh, "white");
       const mw = Math.min(46, dw * 0.26), mh = 16;
-      const my = top ? dy + 4 : dy + dh - mh - 4;
-      drawMonitor(ctx, cx - mw / 2, my, mw, mh);
+      drawMonitor(ctx, cx - mw / 2, dy + dh - mh - 4, mw, mh);
       if (museDesk) {
         drawPalette(ctx, dx + dw * 0.80, dy + dh * 0.52, Math.min(12, dw * 0.06));
         drawBrushCup(ctx, dx + dw * 0.93, dy + dh * 0.36, 8);
       } else {
-        drawKeyboard(ctx, cx - 25, top ? dy + dh - 15 : dy + 6, 50, 9);
+        drawKeyboard(ctx, cx - 25, dy + 6, 50, 9);
         drawMug(ctx, dx + dw * 0.90, dy + dh * 0.5, 6);
-        fillRR(ctx, dx + 9, top ? dy + dh - 20 : dy + 5, 22, 13, 1.5, "#fdfbf5", "#ddd6c6", 0.8);
+        fillRR(ctx, dx + 9, dy + 5, 22, 13, 1.5, "#fdfbf5", "#ddd6c6", 0.8);
         ctx.fillStyle = "rgba(120,150,170,.45)";
-        ctx.fillRect(dx + 12, top ? dy + dh - 16 : dy + 9, 15, 1.4);
-        ctx.fillRect(dx + 12, top ? dy + dh - 12 : dy + 13, 11, 1.4);
+        ctx.fillRect(dx + 12, dy + 9, 15, 1.4);
+        ctx.fillRect(dx + 12, dy + 13, 11, 1.4);
         if (dw > 280) drawPlant(ctx, dx + dw * 0.12, dy + dh * 0.5, 7);
         // 칸막이에 붙인 메모
         ctx.fillStyle = "#f5d76e";
-        ctx.fillRect(dx + dw * 0.30, top ? c.y + 2 : c.y + c.h - 6, 7, 5);
+        ctx.fillRect(dx + dw * 0.30, c.y + 2, 7, 5);
       }
     });
     this.addSolid(dx, dy, dw, dh);
 
     // 의자 + 자리 이름표 + 상태등
     this.addItem(ctx => drawChair(ctx, cx, chairY, Math.min(24, c.w * 0.09), "#8f97a5", face));
-    const plateY = top ? dy + dh - 15 : dy + 3;
     this.addSeat(c.zone, cx, chairY, face, `cube-${c.x}-${c.y}`,
-      { x: dx + dw - 62, y: plateY, w: 52, h: 11 },
-      { x: cx + 17, y: chairY + (top ? 10 : -10) });
+      { x: dx + dw - 62, y: dy + dh - 15, w: 52, h: 11 },
+      { x: cx + 19, y: chairY - 9 });
 
     // 큐비클 개성: 뮤즈는 칸막이에 작은 캔버스
     if (museDesk) {
@@ -1101,16 +1126,17 @@ export class OfficeMap {
 
   drawFloor(ctx, r) {
     const carpet = r.floor === "carpet";
+    const dark = r.floor === "woodDark";
     ctx.save();
     ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip();
     if (!carpet) {
-      ctx.fillStyle = C.woodA; ctx.fillRect(r.x, r.y, r.w, r.h);
+      ctx.fillStyle = dark ? "#cba273" : C.woodA; ctx.fillRect(r.x, r.y, r.w, r.h);
       const ph = 26;
       let i = 0;
       for (let y = r.y; y < r.y + r.h; y += ph, i++) {
-        ctx.fillStyle = i % 2 ? "rgba(255,255,255,.055)" : "rgba(133,96,52,.05)";
+        ctx.fillStyle = i % 2 ? "rgba(255,255,255,.055)" : (dark ? "rgba(96,62,28,.08)" : "rgba(133,96,52,.05)");
         ctx.fillRect(r.x, y, r.w, ph);
-        ctx.strokeStyle = "rgba(150,112,64,.20)"; ctx.lineWidth = 1;
+        ctx.strokeStyle = dark ? "rgba(122,84,44,.30)" : "rgba(150,112,64,.20)"; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(r.x, y + 0.5); ctx.lineTo(r.x + r.w, y + 0.5); ctx.stroke();
         const off = (i * 137) % 190;
         for (let x = r.x + off; x < r.x + r.w; x += 190) {
@@ -1269,14 +1295,14 @@ export class OfficeMap {
 
   drawActorWorld(ctx, a) {
     const color = a.color || "#8d8f9c";
-    const seated = true;
     const footY = a.y;
-    const bodyB = footY - 3;
-    const bodyH = 14;
+    // d = 캐릭터가 바라보는 방향 (책상·모니터 쪽). -1 = 화면 위, +1 = 화면 아래
+    const d = a.facing === "down" ? 1 : -1;
+    const L = v => footY + d * v;      // 의자 중심에서 앞쪽 v 만큼 떨어진 화면 y
     const bodyW = 19;
-    const bodyT = bodyB - bodyH;
+    const bodyD = 14;
     const headR = 9.2;
-    const headY = bodyT - headR + 2.2;
+    const headY = L(24);
     const stColor = this.statusMap[a.status] || "#9aa0a6";
 
     ctx.save();
@@ -1320,21 +1346,23 @@ export class OfficeMap {
       ctx.stroke();
     }
 
-    // 팔 (아주 살짝 숨쉬는 정도)
+    // 팔 (아주 살짝 숨쉬는 정도) — 어깨 쪽(머리 쪽)에 붙인다
     const swing = Math.sin(a.phase) * 0.5;
-    fillRR(ctx, a.x - bodyW / 2 - 2.6, bodyT + 3.5 - swing, 4.6, 8.4, 2.3, shade(color, -0.14));
-    fillRR(ctx, a.x + bodyW / 2 - 2.0, bodyT + 3.5 + swing, 4.6, 8.4, 2.3, shade(color, -0.14));
+    const armC = L(13.2), armH = 8.4;
+    fillRR(ctx, a.x - bodyW / 2 - 2.6, armC - armH / 2 - swing, 4.6, armH, 2.3, shade(color, -0.14));
+    fillRR(ctx, a.x + bodyW / 2 - 2.0, armC - armH / 2 + swing, 4.6, armH, 2.3, shade(color, -0.14));
 
-    // 몸통
-    const g = ctx.createLinearGradient(0, bodyT, 0, bodyB);
-    g.addColorStop(0, shade(color, 0.22));
-    g.addColorStop(1, shade(color, -0.06));
+    // 몸통 — 의자에서 책상 쪽으로 기운 상체
+    const bodyTop = Math.min(L(3), L(17));
+    const g = ctx.createLinearGradient(0, L(3), 0, L(17));
+    g.addColorStop(d < 0 ? 0 : 1, shade(color, 0.22));
+    g.addColorStop(d < 0 ? 1 : 0, shade(color, -0.06));
     // 밝은 바닥 위에서도 또렷하게: 흰 테두리 한 겹
-    fillRR(ctx, a.x - bodyW / 2 - 1.4, bodyT - 1.4, bodyW + 2.8, bodyH + 2.8, 8, "rgba(255,255,255,.82)");
-    fillRR(ctx, a.x - bodyW / 2, bodyT, bodyW, bodyH, 7, g, shade(color, -0.32), 1);
+    fillRR(ctx, a.x - bodyW / 2 - 1.4, bodyTop - 1.4, bodyW + 2.8, bodyD + 2.8, 8, "rgba(255,255,255,.82)");
+    fillRR(ctx, a.x - bodyW / 2, bodyTop, bodyW, bodyD, 7, g, shade(color, -0.32), 1);
 
-    // 목/칼라
-    fillRR(ctx, a.x - 4.4, bodyT + 0.4, 8.8, 3.4, 1.7, "rgba(255,255,255,.62)");
+    // 목/칼라 (머리 쪽 몸통 끝)
+    fillRR(ctx, a.x - 4.4, Math.min(L(16.4), L(19.8)), 8.8, 3.4, 1.7, "rgba(255,255,255,.62)");
 
     // 머리
     ctx.beginPath();
@@ -1350,30 +1378,39 @@ export class OfficeMap {
     ctx.lineWidth = 1.4;
     ctx.stroke();
 
-    // 머리카락 (윗면)
+    // 머리카락 — 뒤통수(의자 쪽)만 덮는 머리, 얼굴은 책상 쪽을 향한다
+    const hairCut = 0.62;                        // 가마 경계(머리 중심에서 뒤쪽으로) 비율
+    const th = Math.acos(hairCut);               // 가마 경계 각
+    const hairR = headR - 0.3;
     ctx.beginPath();
-    ctx.arc(a.x, headY - 0.6, headR - 0.2, Math.PI * 1.02, Math.PI * 1.98);
+    ctx.arc(a.x, headY, hairR, d < 0 ? Math.PI / 2 - th : 1.5 * Math.PI - th,
+      d < 0 ? Math.PI / 2 + th : 1.5 * Math.PI + th, false);
     ctx.closePath();
-    ctx.fillStyle = shade(color, -0.28);
+    ctx.fillStyle = "#4a3b30";
     ctx.fill();
-    // 앞머리 결
+    ctx.strokeStyle = "#33291f";
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+    // 머리카락 결 (가마 경계를 부드럽게)
     ctx.beginPath();
-    ctx.moveTo(a.x - headR + 1.5, headY - 2.2);
-    ctx.quadraticCurveTo(a.x, headY - 5.2, a.x + headR - 1.5, headY - 2.2);
-    ctx.strokeStyle = shade(color, -0.42);
-    ctx.lineWidth = 1.6;
+    ctx.moveTo(a.x - hairR * Math.sin(th), L(24 - hairR * hairCut));
+    ctx.quadraticCurveTo(a.x, L(24 - hairR * (hairCut + 0.55)),
+      a.x + hairR * Math.sin(th), L(24 - hairR * hairCut));
+    ctx.strokeStyle = "#3b2f25";
+    ctx.lineWidth = 1.5;
     ctx.stroke();
 
-    // 표정 — 상태에 따라 눈·입만 바뀐다
+    // 표정 — 상태에 따라 눈·입만 바뀐다 (얼굴은 책상 쪽을 향한다)
     const ex = a.facing === "left" ? -1.4 : a.facing === "right" ? 1.4 : 0;
-    const eyeY = headY + 1.6;
+    const eyeY = L(26.4);
+    const mouthY = L(28.7);
     const resting = a.status === "rest" || a.status === "offline";
     if (resting) {
       // 감은 눈
       ctx.strokeStyle = "#3a3230";
       ctx.lineWidth = 1.1;
-      ctx.beginPath(); ctx.arc(a.x - 3.1 + ex, eyeY + 0.9, 1.8, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke();
-      ctx.beginPath(); ctx.arc(a.x + 3.1 + ex, eyeY + 0.9, 1.8, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke();
+      ctx.beginPath(); ctx.arc(a.x - 3.1 + ex, eyeY - d * 0.6, 1.8, Math.PI * (d < 0 ? 0.12 : 1.12), Math.PI * (d < 0 ? 0.88 : 1.88)); ctx.stroke();
+      ctx.beginPath(); ctx.arc(a.x + 3.1 + ex, eyeY - d * 0.6, 1.8, Math.PI * (d < 0 ? 0.12 : 1.12), Math.PI * (d < 0 ? 0.88 : 1.88)); ctx.stroke();
     } else {
       ctx.fillStyle = "#3a3230";
       ctx.beginPath(); ctx.arc(a.x - 3.1 + ex, eyeY, 1.15, 0, Math.PI * 2); ctx.fill();
@@ -1383,30 +1420,31 @@ export class OfficeMap {
     ctx.lineWidth = 1;
     if (a.status === "idle") {
       ctx.beginPath();
-      ctx.moveTo(a.x - 1.6 + ex, eyeY + 2.6);
-      ctx.lineTo(a.x + 1.6 + ex, eyeY + 2.6);
+      ctx.moveTo(a.x - 1.6 + ex, mouthY);
+      ctx.lineTo(a.x + 1.6 + ex, mouthY);
       ctx.stroke();
     } else if (a.status === "meeting") {
       ctx.beginPath();
-      ctx.arc(a.x + ex * 0.8, eyeY + 2.7, 1.5, 0, Math.PI * 2);
+      ctx.arc(a.x + ex * 0.8, mouthY, 1.5, 0, Math.PI * 2);
       ctx.fillStyle = "rgba(90,60,50,.55)";
       ctx.fill();
     } else {
       ctx.beginPath();
-      ctx.arc(a.x + ex * 0.8, eyeY + 2.2, 2.0, 0.18 * Math.PI, 0.82 * Math.PI);
+      ctx.arc(a.x + ex * 0.8, mouthY, 2.0,
+        d < 0 ? Math.PI * 1.18 : Math.PI * 0.18, d < 0 ? Math.PI * 1.82 : Math.PI * 0.82);
       ctx.stroke();
     }
     ctx.fillStyle = "rgba(240,140,130,.28)";
-    ctx.beginPath(); ctx.arc(a.x - 5.4 + ex, eyeY + 2.4, 1.6, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(a.x + 5.4 + ex, eyeY + 2.4, 1.6, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(a.x - 5.2 + ex, eyeY + d * 0.4, 1.5, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(a.x + 5.2 + ex, eyeY + d * 0.4, 1.5, 0, Math.PI * 2); ctx.fill();
 
     // 휴식·오프라인 수면 표시
     if (resting) {
       ctx.globalAlpha = a.alpha * 0.9;
       ctx.fillStyle = "#6b7a8c";
       ctx.font = "700 9px 'Noto Sans KR',sans-serif";
-      ctx.fillText("z", a.x + 9, headY - 9);
-      ctx.fillText("z", a.x + 14, headY - 15);
+      ctx.fillText("z", a.x + 9, L(15));
+      ctx.fillText("z", a.x + 14, L(9));
     }
     ctx.restore();
   }
@@ -1477,7 +1515,8 @@ export class OfficeMap {
 
     for (const a of order) {
       const p = this.toScreen(a.x, a.y);
-      const headTop = p.y - 62 * this.sy;
+      // 이름표·말풍선은 의자(머리 위쪽) 바로 위에 붙인다 — 캐릭터가 책상 쪽을 보므로
+      const headTop = p.y - 22 * this.sy;
       const name = a.name;
       const offline = a.status === "offline";
 
@@ -1504,33 +1543,33 @@ export class OfficeMap {
       const groupH = pillH + (bubble ? bubble.h + 4 : 0);
       const baseTop = headTop - 2 - groupH;
 
-      // 겹치지 않는 자리 찾기: 위로 → 살짝 좌우 → 더 위로
-      const below = 62 * this.sy + groupH + 6;   // 발밑에 두는 후보
+      // 겹치지 않는 자리 찾기: 위로 → 살짝 좌우 → 자리 아래
+      const below = 54 * this.sy + groupH + 6;   // 자리 아래(책상 쪽)에 두는 후보
       const tries = [];
       const belowTries = [{ dx: 0, dy: below }, { dx: 26, dy: below }, { dx: -26, dy: below }];
-      // 위쪽에 자리가 없으면(맵 맨 위) 캐릭터 아래에 붙인다
-      if (baseTop < 6) tries.push(...belowTries);
       tries.push({ dx: 0, dy: 0 });
-      for (let k = 1; k <= 4; k++) tries.push({ dx: 0, dy: -k * 8 });
+      for (let k = 1; k <= 3; k++) tries.push({ dx: 0, dy: -k * 8 });
       for (let k = 1; k <= 3; k++) {
         tries.push({ dx: 30 * k, dy: -6 }, { dx: -30 * k, dy: -6 });
       }
-      if (baseTop >= 6) tries.push(...belowTries);
+      tries.push(...belowTries);
       for (let k = 1; k <= 2; k++) {
         tries.push({ dx: 16 * k, dy: -24 * k }, { dx: -16 * k, dy: -24 * k });
       }
       let box = null;
       for (const t of tries) {
-        const cand = { x: p.x - groupW / 2 + t.dx, y: baseTop + t.dy, w: groupW, h: groupH };
+        // 맵 위쪽이 좁으면 위 벽에 살짝 걸치고, 캐릭터 몸 위로는 내려오지 않게 한다
+        const cand = { x: p.x - groupW / 2 + t.dx, y: Math.max(CVPAD, baseTop + t.dy), w: groupW, h: groupH };
         if (cand.x < CVPAD || cand.x + cand.w > this.cssW - CVPAD) continue;
-        if (cand.y < CVPAD) continue;
         if (placed.some(q => overlaps(cand, q))) continue;
         box = cand;
         break;
       }
       if (!box) {
-        const y = baseTop < 6 ? p.y + 5 : Math.max(CVPAD, baseTop);
-        box = { x: p.x - groupW / 2, y, w: groupW, h: groupH };
+        box = {
+          x: Math.max(CVPAD, Math.min(this.cssW - CVPAD - groupW, p.x - groupW / 2)),
+          y: Math.max(CVPAD, baseTop), w: groupW, h: groupH
+        };
       }
       placed.push(box);
 

@@ -7,7 +7,12 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebas
 import {
   getDatabase, ref, onValue, off, push, set, update, remove, get
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
-import { OfficeMap } from "./office-map.js";
+import { OfficeMap } from "./office-map.js?v=20261211b";
+
+/* ── 0. 정적 자원 버전 ───────────────────────────────────────
+   GitHub Pages 는 10분 캐시를 내려주기 때문에, 새로고침만으로
+   새 코드를 받도록 index.html 과 같은 버전 쿼리를 쓴다.
+   (index.html 의 style.css?v= · app.js?v= 와 office-map.js?v= 를 함께 올린다) */
 
 /* ── 1. Firebase 설정 ───────────────────────────────────────── */
 const firebaseConfig = {
