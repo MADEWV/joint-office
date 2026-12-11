@@ -1295,14 +1295,15 @@ export class OfficeMap {
 
   drawActorWorld(ctx, a) {
     const color = a.color || "#8d8f9c";
-    const footY = a.y;
-    // d = 캐릭터가 바라보는 방향 (책상·모니터 쪽). -1 = 화면 위, +1 = 화면 아래
-    const d = a.facing === "down" ? 1 : -1;
-    const L = v => footY + d * v;      // 의자 중심에서 앞쪽 v 만큼 떨어진 화면 y
+    // 캐릭터 모양은 개편 전(2026-12-11 이전) 디자인 그대로 — 발끝 기준 위로 세운 상반신
+    // 의자(위) → 책상(아래) 배치에 맞춰 몸통이 의자에 앉은 모양이 되도록 살짝 내려 그린다
+    const footY = a.y + 8;
+    const bodyB = footY - 3;
+    const bodyH = 14;
     const bodyW = 19;
-    const bodyD = 14;
+    const bodyT = bodyB - bodyH;
     const headR = 9.2;
-    const headY = L(24);
+    const headY = bodyT - headR + 2.2;
     const stColor = this.statusMap[a.status] || "#9aa0a6";
 
     ctx.save();
@@ -1346,23 +1347,21 @@ export class OfficeMap {
       ctx.stroke();
     }
 
-    // 팔 (아주 살짝 숨쉬는 정도) — 어깨 쪽(머리 쪽)에 붙인다
+    // 팔 (아주 살짝 숨쉬는 정도)
     const swing = Math.sin(a.phase) * 0.5;
-    const armC = L(13.2), armH = 8.4;
-    fillRR(ctx, a.x - bodyW / 2 - 2.6, armC - armH / 2 - swing, 4.6, armH, 2.3, shade(color, -0.14));
-    fillRR(ctx, a.x + bodyW / 2 - 2.0, armC - armH / 2 + swing, 4.6, armH, 2.3, shade(color, -0.14));
+    fillRR(ctx, a.x - bodyW / 2 - 2.6, bodyT + 3.5 - swing, 4.6, 8.4, 2.3, shade(color, -0.14));
+    fillRR(ctx, a.x + bodyW / 2 - 2.0, bodyT + 3.5 + swing, 4.6, 8.4, 2.3, shade(color, -0.14));
 
-    // 몸통 — 의자에서 책상 쪽으로 기운 상체
-    const bodyTop = Math.min(L(3), L(17));
-    const g = ctx.createLinearGradient(0, L(3), 0, L(17));
-    g.addColorStop(d < 0 ? 0 : 1, shade(color, 0.22));
-    g.addColorStop(d < 0 ? 1 : 0, shade(color, -0.06));
+    // 몸통
+    const g = ctx.createLinearGradient(0, bodyT, 0, bodyB);
+    g.addColorStop(0, shade(color, 0.22));
+    g.addColorStop(1, shade(color, -0.06));
     // 밝은 바닥 위에서도 또렷하게: 흰 테두리 한 겹
-    fillRR(ctx, a.x - bodyW / 2 - 1.4, bodyTop - 1.4, bodyW + 2.8, bodyD + 2.8, 8, "rgba(255,255,255,.82)");
-    fillRR(ctx, a.x - bodyW / 2, bodyTop, bodyW, bodyD, 7, g, shade(color, -0.32), 1);
+    fillRR(ctx, a.x - bodyW / 2 - 1.4, bodyT - 1.4, bodyW + 2.8, bodyH + 2.8, 8, "rgba(255,255,255,.82)");
+    fillRR(ctx, a.x - bodyW / 2, bodyT, bodyW, bodyH, 7, g, shade(color, -0.32), 1);
 
-    // 목/칼라 (머리 쪽 몸통 끝)
-    fillRR(ctx, a.x - 4.4, Math.min(L(16.4), L(19.8)), 8.8, 3.4, 1.7, "rgba(255,255,255,.62)");
+    // 목/칼라
+    fillRR(ctx, a.x - 4.4, bodyT + 0.4, 8.8, 3.4, 1.7, "rgba(255,255,255,.62)");
 
     // 머리
     ctx.beginPath();
@@ -1378,39 +1377,30 @@ export class OfficeMap {
     ctx.lineWidth = 1.4;
     ctx.stroke();
 
-    // 머리카락 — 뒤통수(의자 쪽)만 덮는 머리, 얼굴은 책상 쪽을 향한다
-    const hairCut = 0.62;                        // 가마 경계(머리 중심에서 뒤쪽으로) 비율
-    const th = Math.acos(hairCut);               // 가마 경계 각
-    const hairR = headR - 0.3;
+    // 머리카락 (윗면)
     ctx.beginPath();
-    ctx.arc(a.x, headY, hairR, d < 0 ? Math.PI / 2 - th : 1.5 * Math.PI - th,
-      d < 0 ? Math.PI / 2 + th : 1.5 * Math.PI + th, false);
+    ctx.arc(a.x, headY - 0.6, headR - 0.2, Math.PI * 1.02, Math.PI * 1.98);
     ctx.closePath();
-    ctx.fillStyle = "#4a3b30";
+    ctx.fillStyle = shade(color, -0.28);
     ctx.fill();
-    ctx.strokeStyle = "#33291f";
-    ctx.lineWidth = 0.8;
-    ctx.stroke();
-    // 머리카락 결 (가마 경계를 부드럽게)
+    // 앞머리 결
     ctx.beginPath();
-    ctx.moveTo(a.x - hairR * Math.sin(th), L(24 - hairR * hairCut));
-    ctx.quadraticCurveTo(a.x, L(24 - hairR * (hairCut + 0.55)),
-      a.x + hairR * Math.sin(th), L(24 - hairR * hairCut));
-    ctx.strokeStyle = "#3b2f25";
-    ctx.lineWidth = 1.5;
+    ctx.moveTo(a.x - headR + 1.5, headY - 2.2);
+    ctx.quadraticCurveTo(a.x, headY - 5.2, a.x + headR - 1.5, headY - 2.2);
+    ctx.strokeStyle = shade(color, -0.42);
+    ctx.lineWidth = 1.6;
     ctx.stroke();
 
-    // 표정 — 상태에 따라 눈·입만 바뀐다 (얼굴은 책상 쪽을 향한다)
+    // 표정 — 상태에 따라 눈·입만 바뀐다
     const ex = a.facing === "left" ? -1.4 : a.facing === "right" ? 1.4 : 0;
-    const eyeY = L(26.4);
-    const mouthY = L(28.7);
+    const eyeY = headY + 1.6;
     const resting = a.status === "rest" || a.status === "offline";
     if (resting) {
       // 감은 눈
       ctx.strokeStyle = "#3a3230";
       ctx.lineWidth = 1.1;
-      ctx.beginPath(); ctx.arc(a.x - 3.1 + ex, eyeY - d * 0.6, 1.8, Math.PI * (d < 0 ? 0.12 : 1.12), Math.PI * (d < 0 ? 0.88 : 1.88)); ctx.stroke();
-      ctx.beginPath(); ctx.arc(a.x + 3.1 + ex, eyeY - d * 0.6, 1.8, Math.PI * (d < 0 ? 0.12 : 1.12), Math.PI * (d < 0 ? 0.88 : 1.88)); ctx.stroke();
+      ctx.beginPath(); ctx.arc(a.x - 3.1 + ex, eyeY + 0.9, 1.8, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke();
+      ctx.beginPath(); ctx.arc(a.x + 3.1 + ex, eyeY + 0.9, 1.8, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke();
     } else {
       ctx.fillStyle = "#3a3230";
       ctx.beginPath(); ctx.arc(a.x - 3.1 + ex, eyeY, 1.15, 0, Math.PI * 2); ctx.fill();
@@ -1420,31 +1410,30 @@ export class OfficeMap {
     ctx.lineWidth = 1;
     if (a.status === "idle") {
       ctx.beginPath();
-      ctx.moveTo(a.x - 1.6 + ex, mouthY);
-      ctx.lineTo(a.x + 1.6 + ex, mouthY);
+      ctx.moveTo(a.x - 1.6 + ex, eyeY + 2.6);
+      ctx.lineTo(a.x + 1.6 + ex, eyeY + 2.6);
       ctx.stroke();
     } else if (a.status === "meeting") {
       ctx.beginPath();
-      ctx.arc(a.x + ex * 0.8, mouthY, 1.5, 0, Math.PI * 2);
+      ctx.arc(a.x + ex * 0.8, eyeY + 2.7, 1.5, 0, Math.PI * 2);
       ctx.fillStyle = "rgba(90,60,50,.55)";
       ctx.fill();
     } else {
       ctx.beginPath();
-      ctx.arc(a.x + ex * 0.8, mouthY, 2.0,
-        d < 0 ? Math.PI * 1.18 : Math.PI * 0.18, d < 0 ? Math.PI * 1.82 : Math.PI * 0.82);
+      ctx.arc(a.x + ex * 0.8, eyeY + 2.2, 2.0, 0.18 * Math.PI, 0.82 * Math.PI);
       ctx.stroke();
     }
     ctx.fillStyle = "rgba(240,140,130,.28)";
-    ctx.beginPath(); ctx.arc(a.x - 5.2 + ex, eyeY + d * 0.4, 1.5, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(a.x + 5.2 + ex, eyeY + d * 0.4, 1.5, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(a.x - 5.4 + ex, eyeY + 2.4, 1.6, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(a.x + 5.4 + ex, eyeY + 2.4, 1.6, 0, Math.PI * 2); ctx.fill();
 
     // 휴식·오프라인 수면 표시
     if (resting) {
       ctx.globalAlpha = a.alpha * 0.9;
       ctx.fillStyle = "#6b7a8c";
       ctx.font = "700 9px 'Noto Sans KR',sans-serif";
-      ctx.fillText("z", a.x + 9, L(15));
-      ctx.fillText("z", a.x + 14, L(9));
+      ctx.fillText("z", a.x + 9, headY - 9);
+      ctx.fillText("z", a.x + 14, headY - 15);
     }
     ctx.restore();
   }
@@ -1515,8 +1504,8 @@ export class OfficeMap {
 
     for (const a of order) {
       const p = this.toScreen(a.x, a.y);
-      // 이름표·말풍선은 의자(머리 위쪽) 바로 위에 붙인다 — 캐릭터가 책상 쪽을 보므로
-      const headTop = p.y - 22 * this.sy;
+      // 이름표·말풍선은 캐릭터 머리 바로 위에 붙인다 (원래 캐릭터 머리 꼭대기 ≈ 46px)
+      const headTop = p.y - 44 * this.sy;
       const name = a.name;
       const offline = a.status === "offline";
 
