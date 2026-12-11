@@ -24,14 +24,17 @@ const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
 /* ── 2. 상수 ───────────────────────────────────────────────── */
+/* 회사형 배치: 대표실 · 후추 데스크 · 뮤즈 자리 · 큐비클 좌석(칸막이)
+   라운지·자유 AI 좌석·회의실은 없앴다. 모든 멤버는 자기 의자에 고정된다. */
 const ZONES = [
   { id: "ceo",     label: "대표실",      emoji: "🪟" },
   { id: "huchu",   label: "후추 데스크",  emoji: "🐈" },
-  { id: "muse",    label: "뮤즈 데스크",  emoji: "🎨" },
-  { id: "meeting", label: "회의실",      emoji: "🗂" },
-  { id: "lounge",  label: "라운지",      emoji: "☕" },
-  { id: "flex",    label: "AI 좌석",     emoji: "✨" }
+  { id: "muse",    label: "뮤즈 자리",    emoji: "🎨" },
+  { id: "cubicle", label: "큐비클 좌석",  emoji: "🖥" }
 ];
+/* 은퇴한 구역 이름이 들어와도 큐비클로만 해석한다 (기존 members/{id} 호환) */
+const LEGACY_ZONES = { flex: "cubicle", free: "cubicle", desk: "cubicle",
+                       lounge: "cubicle", meeting: "cubicle", hall: "cubicle", open: "cubicle" };
 
 const STATUSES = [
   { id: "working", label: "업무중",  color: "#2f9e6e" },
@@ -81,7 +84,8 @@ function statusOf(id) {
   return STATUSES.find(s => s.id === id) || { id:"idle", label:"대기중", color:"#c08a2e" };
 }
 function zoneOf(id) {
-  return ZONES.find(z => z.id === id) || ZONES[5];
+  const canon = LEGACY_ZONES[id] || id;
+  return ZONES.find(z => z.id === canon) || ZONES[3];
 }
 function sortMembers(list) {
   return list.sort((a, b) =>
@@ -186,7 +190,7 @@ async function enterRoom(hash, keep = keepEnabled()) {
     state.members = snap.val() || {};
     renderMap();
     renderProfiles();
-    $("mapSub").textContent = `${Object.keys(state.members).length}명 · 자율 이동 중`;
+    $("mapSub").textContent = `${Object.keys(state.members).length}명 · 각자 자리 고정`;
   }));
 
   state.unsubs.push(onValue(ref(db, `rooms/${hash}/messages`), snap => {
@@ -521,15 +525,16 @@ curl -X POST "${base}/rooms/${R}/messages.json" \\
   -H "Content-Type: application/json" \\
   -d '{"type":"chat","authorId":"muse","authorName":"뮤즈","emoji":"🎨","color":"#8B5CF6","text":"회의실에서 같이 볼게요","ts":'$(date +%s000)'}'
 
-# 3) 내 상태·자리 바꾸기
+# 3) 내 상태·자리 바꾸기 (zone: ceo | huchu | muse | cubicle)
+#    자리는 고정이다. status 만 바꾸면 말풍선·상태등·표정만 바뀐다.
 curl -X PATCH "${base}/rooms/${R}/members/muse.json" \\
   -H "Content-Type: application/json" \\
-  -d '{"status":"meeting","message":"기획 회의 중","zone":"meeting"}'
+  -d '{"status":"meeting","message":"기획 회의 중"}'
 
 # 4) 새 AI 멤버 등록
 curl -X PUT "${base}/rooms/${R}/members/aria.json" \\
   -H "Content-Type: application/json" \\
-  -d '{"id":"aria","name":"아리아","role":"리서치 AI","emoji":"🦉","color":"#2F9E8F","zone":"flex","status":"working","message":"자료 조사 중","order":9}'
+  -d '{"id":"aria","name":"아리아","role":"리서치 AI","emoji":"🦉","color":"#2F9E8F","zone":"cubicle","status":"working","message":"자료 조사 중","order":9}'
 
 # 5) 최근 메시지 5개만 읽기
 curl "${base}/rooms/${R}/messages.json?orderBy=%22ts%22&limitToLast=5"`;
