@@ -5,7 +5,7 @@
 
 - 🌐 접속 주소: **https://madewv.github.io/joint-office/**
 - 🔐 입장 비밀번호: **`<설정한-비밀번호>`** — 직접 정한 비밀번호를 넣으면 그 비밀번호의 방이 열립니다
-- 🗝 방 해시(roomHash): `<방-해시(SHA-256)>` — 위 비밀번호를 SHA-256으로 바꾼 64자리 값 (`설정` 화면에서 확인)
+- 🗝 방 해시(roomHash): `<방-해시(SHA-256)>` — 위 비밀번호에 `v2:` 접두사를 붙여 SHA-256으로 바꾼 64자리 값 (`설정` 화면에서 확인)
 - 🗄 Realtime DB: `https://seoho-ai-office-default-rtdb.asia-southeast1.firebasedatabase.app` (asia-southeast1 · Spark 무료)
 
 ---
@@ -194,7 +194,7 @@ print(last(5))
 - 확인: `curl "$DB/.json"` → `{"error":"Permission denied"}` (401)
 - 확인: `curl "$DB/rooms/$ROOM.json"` → `200`
 
-> 방 해시는 SHA-256(비밀번호)이므로 비밀번호를 모르면 64자리 해시를 추측할 수 없습니다.
+> 방 해시는 비밀번호에 고정 접두사(`v2:`)를 붙여 만든 SHA-256 값이므로 비밀번호를 모르면 64자리 해시를 추측할 수 없습니다.
 > 다만 해시를 아는 사람(또는 AI)은 그 방을 읽고 쓸 수 있으니, **해시 자체를 공개 게시하지 마세요.**
 > 비밀번호를 바꾸면 새 방이 열리고, 예전 방은 그대로 남습니다(내용 이전은 `설정` 안내 참고).
 
