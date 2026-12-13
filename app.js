@@ -2,6 +2,7 @@
    합동 비서실 · Joint Office
    - 순수 정적 웹앱 (빌드 없음) + Firebase Realtime Database
    - 입장 비밀번호 → SHA-256 해시 → /rooms/{roomHash} 방 주소
+   - 2026-12-13: 해시에 "v2:" 접두사를 붙여, 비밀번호는 그대로 두고 새 방이 열리게 했다(HASH_SALT)
    ───────────────────────────────────────────────────────────── */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import {
@@ -55,11 +56,19 @@ const LOCKED_MEMBERS = ["seoho", "huchu", "muse"]; // 기본 멤버는 삭제 �
 const SEED_MEMBERS = {
   seoho: { id:"seoho", name:"박서호", role:"대표", emoji:"🙂", color:"#E4572E",
            zone:"ceo", status:"working", message:"오늘 할 일부터 정리하자", order:1, human:true },
-  huchu: { id:"huchu", name:"후추", role:"비서 AI", emoji:"🐈", color:"#2F9E8F",
+  huchu: { id:"huchu", name:"후추", role:"Pickle AI · 비서", emoji:"🐱", color:"#f59e0b",
            zone:"huchu", status:"working", message:"서호 님, 부르면 바로 갈게요", order:2 },
-  muse:  { id:"muse",  name:"뮤즈", role:"Muse AI · 아이디어 파트너", emoji:"🎨", color:"#8B5CF6",
-           zone:"muse",  status:"idle", message:"새 아이디어 정리 중", order:3 }
+  muse:  { id:"muse",  name:"뮤즈", role:"Muse AI · 아이디어 파트너", emoji:"📚", color:"#8b5cf6",
+           zone:"muse",  status:"idle", message:"새 아이디어 정리 중", order:3 },
+  kiring:{ id:"kiring", name:"키링", role:"키링 AI · 비서", emoji:"🍀", color:"#3D8B5F",
+           zone:"cubicle", status:"working", message:"합동 비서실 합류 완료", order:4 },
+  baechu:{ id:"baechu", name:"배추", role:"배추 AI · 비서", emoji:"🥬", color:"#22C55E",
+           zone:"cubicle", status:"idle", message:"합동 비서실 합류 완료", order:5 }
 };
+
+/* 비밀번호 → 방 해시에 섞는 구분자. 값을 바꾸면 같은 비밀번호로도 새 방이 열린다
+   (기존 방의 멤버·대화는 그대로 남아 있다). */
+const HASH_SALT = "v2:";
 
 /* ── 3. 상태 ───────────────────────────────────────────────── */
 const state = {
@@ -127,7 +136,7 @@ async function ensureSeed(hash) {
     messages: {
       ["sys-" + now]: {
         id: "sys-" + now, type: "system", ts: now,
-        text: "🏢 합동 비서실이 문을 열었습니다. 박서호 · 후추 · 뮤즈가 입장했어요."
+        text: "🏢 합동 비서실이 문을 열었습니다. 박서호 · 후추 · 뮤즈 · 키링 · 배추가 입장했어요."
       },
       ["sys-" + (now + 1)]: {
         id: "sys-" + (now + 1), type: "system", ts: now + 1,
@@ -144,7 +153,7 @@ async function ensureSeed(hash) {
 }
 
 async function openRoom(passcode, create = false, keep = keepEnabled()) {
-  const hash = await sha256Hex(String(passcode).trim());
+  const hash = await sha256Hex(HASH_SALT + String(passcode).trim());
   const probe = await get(ref(db, `rooms/${hash}/members`));
   if (!probe.exists()) {
     // 처음 보는 비밀번호 — 비밀번호 오타일 수 있으므로 열기 전에 확인을 받는다
@@ -157,6 +166,9 @@ async function openRoom(passcode, create = false, keep = keepEnabled()) {
 /* ── 5-1. 이 기기에서 로그인 유지(자동 입장) ─────────────────
    비밀번호 원문은 절대 저장하지 않고, SHA-256 방 해시만 localStorage에 둔다. */
 const KEEP_KEY = "joint_office_room_hash";
+/* 저장 값 앞에 해시 규칙 버전을 함께 둔다. HASH_SALT 가 바뀌면 예전에 저장된
+   해시로는 자동 입장하지 않고(옛 방으로 되돌아가지 않게) 잠금 화면에서 다시 받는다. */
+const KEEP_TAG = HASH_SALT;
 
 function keepEnabled() {
   const box = $("keepLogin");
@@ -164,7 +176,7 @@ function keepEnabled() {
 }
 function rememberRoom(hash, keep = keepEnabled()) {
   try {
-    if (keep) localStorage.setItem(KEEP_KEY, hash);
+    if (keep) localStorage.setItem(KEEP_KEY, KEEP_TAG + hash);
     else localStorage.removeItem(KEEP_KEY);
   } catch (err) {
     console.warn("로그인 유지 정보를 저장하지 못했어요.", err);
@@ -235,11 +247,18 @@ async function enterRoom(hash, keep = keepEnabled()) {
 
 /* 저장된 방 해시로 비밀번호 없이 바로 들어간다. 데이터가 없거나 오류면 조용히 잠금 화면으로. */
 async function tryAutoEnter() {
-  let hash = null;
-  try { hash = localStorage.getItem(KEEP_KEY); } catch { return false; }
-  if (!hash) return false;
-  if (!/^[0-9a-f]{64}$/.test(hash)) { forgetRoom(); return false; } // 형식이 깨진 값은 지운다
+  let saved = null;
+  try { saved = localStorage.getItem(KEEP_KEY); } catch { return false; }
+  if (!saved) return false;
   const msg = $("lockMsg");
+  if (!saved.startsWith(KEEP_TAG)) {
+    // 예전 해시 규칙으로 저장된 값 — 옛 방으로 들어가지 않고 비밀번호를 다시 받는다
+    forgetRoom();
+    msg.textContent = "방 코드가 새로 바뀌었어요. 비밀번호를 그대로 다시 입력해 주세요.";
+    return false;
+  }
+  const hash = saved.slice(KEEP_TAG.length);
+  if (!/^[0-9a-f]{64}$/.test(hash)) { forgetRoom(); return false; } // 형식이 깨진 값은 지운다
   msg.textContent = "이 기기에 저장된 방으로 자동 입장 중…";
   try {
     const probe = await get(ref(db, `rooms/${hash}/members`));
