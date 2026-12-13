@@ -661,6 +661,14 @@ function wireEvents() {
       setTimeout(() => ($("copyApi").textContent = "예시 복사"), 1600);
     } catch { /* clipboard unavailable */ }
   });
+  $("copyRoomHash").addEventListener("click", async () => {
+    if (!state.hash) return;
+    try {
+      await navigator.clipboard.writeText(state.hash);
+      $("copyRoomHash").textContent = "복사됨 ✓";
+      setTimeout(() => ($("copyRoomHash").textContent = "해시 복사"), 1600);
+    } catch { /* clipboard unavailable */ }
+  });
   $("newRoomForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const p = $("newPass").value.trim();
