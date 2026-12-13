@@ -75,11 +75,13 @@ const state = {
   hash: null,
   members: {},
   messages: {},
+  files: {},
   myId: null,
   unsubs: [],
   pendingMemberId: null
 };
 let mapSyncPending = false; // 캔버스 배치가 준비되기 전에 들어온 멤버를 나중에 그리기 위한 표시
+let fileSig = null;         // files 노드의 키 목록(변했을 때만 타임라인을 다시 그림)
 
 const $ = (id) => document.getElementById(id);
 
@@ -125,6 +127,90 @@ function highlightMentions(text) {
   html = html.replace(/(^|\s)@([^\s<]{1,20})/g, (m, pre, w) => `${pre}<span class="mention">@${w}</span>`);
   return html;
 }
+
+/* ── 4-1. 파일 공유 유틸 ──────────────────────────────────── */
+const MAX_FILE_BYTES = 2 * 1024 * 1024;   // 단일 파일 2MB (Realtime DB 한 노드에 담기게)
+const PREVIEW_CHAR_LIMIT = 200000;        // 미리보기로 그리는 최대 글자 수
+/* 텍스트로 저장하면 AI가 content 를 그대로 읽을 수 있다. 아니면 base64. */
+const TEXT_MIME_RE = /^(text\/|application\/(json|ld\+json|manifest\+json|javascript|ecmascript|x-javascript|xml|xhtml\+xml|yaml|x-yaml|x-sh|x-bat|x-httpd-php|x-php|sql|x-ndjson|ndjson|toml|x-toml|graphql|x-yaml|rtf)$)/i;
+const TEXT_EXT_RE = /\.(txt|md|markdown|mdx|csv|tsv|json|jsonl|ndjson|js|mjs|cjs|jsx|ts|tsx|css|scss|sass|less|htm|html|xml|svg|yml|yaml|toml|ini|cfg|conf|env|log|py|sh|bash|zsh|bat|ps1|java|kt|kts|c|h|cc|cpp|hpp|cs|go|rs|rb|php|sql|r|ipynb|gitignore|editorconfig)$/i;
+
+function sizeLabel(bytes) {
+  const n = Number(bytes) || 0;
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(n < 10 * 1024 ? 1 : 0)} KB`;
+  return `${(n / 1024 / 1024).toFixed(2)} MB`;
+}
+function fileIcon(name, mime) {
+  const ext = (String(name || "").match(/\.([A-Za-z0-9]+)$/) || [])[1]?.toLowerCase() || "";
+  const m = String(mime || "").toLowerCase();
+  if (m.startsWith("image/")) return "🖼";
+  if (m.startsWith("audio/")) return "🎵";
+  if (m.startsWith("video/")) return "🎬";
+  if (m === "application/pdf" || ext === "pdf") return "📕";
+  if (["zip", "tar", "gz", "7z", "rar"].includes(ext)) return "🗜";
+  if (["xls", "xlsx", "csv", "tsv"].includes(ext)) return "📊";
+  if (["doc", "docx", "hwp", "hwpx", "rtf", "odt"].includes(ext)) return "📄";
+  if (["ppt", "pptx", "key"].includes(ext)) return "📽";
+  if (["txt", "md", "markdown", "log"].includes(ext)) return "📝";
+  if (/^(text\/|application\/(json|javascript|xml))/.test(m)) return "📝";
+  return "📎";
+}
+async function sha256Bytes(buffer) {
+  const buf = await crypto.subtle.digest("SHA-256", buffer);
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function bytesToBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let out = "";
+  const CHUNK = 0x8000;   // String.fromCharCode 인자 수 제한을 피해 나눠 붙인다
+  for (let i = 0; i < bytes.length; i += CHUNK) {
+    out += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+  }
+  return btoa(out);
+}
+function base64ToBytes(b64) {
+  const bin = atob(String(b64 || "").replace(/\s+/g, ""));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+/* UTF-8 로 안전하게 읽히면 문자열, 아니면 null(=바이너리로 본다) */
+function tryDecodeUtf8(buffer) {
+  const bytes = new Uint8Array(buffer);
+  for (let i = 0; i < bytes.length; i++) if (bytes[i] === 0) return null;  // NUL 이 있으면 바이너리
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    return null;
+  }
+}
+function detectEncoding(file, buffer) {
+  const mime = String(file.type || "").toLowerCase();
+  const byName = TEXT_EXT_RE.test(file.name || "");
+  const knownText = TEXT_MIME_RE.test(mime);
+  if (knownText || (!mime && byName) || (mime === "application/octet-stream" && byName)) {
+    const text = tryDecodeUtf8(buffer);
+    if (text !== null) return { encoding: "utf8", content: text };
+  }
+  if (!mime || mime === "application/octet-stream") {
+    const text = tryDecodeUtf8(buffer);   // 형식을 모르는 파일은 내용으로 판단
+    if (text !== null) return { encoding: "utf8", content: text };
+  }
+  return { encoding: "base64", content: bytesToBase64(buffer) };
+}
+function fileToBytes(f) {
+  if (!f) return null;
+  return f.encoding === "base64"
+    ? base64ToBytes(f.content)
+    : new TextEncoder().encode(String(f.content ?? ""));
+}
+function fileBlob(f) {
+  const bytes = fileToBytes(f);
+  if (!bytes) return null;
+  return new Blob([bytes], { type: f.mime || "application/octet-stream" });
+}
+function isTextFile(f) { return !!f && f.encoding === "utf8"; }
 
 /* ── 5. 방 열기 ────────────────────────────────────────────── */
 async function ensureSeed(hash) {
@@ -192,6 +278,8 @@ async function enterRoom(hash, keep = keepEnabled()) {
   state.hash = hash;
   state.members = {};
   state.messages = {};
+  state.files = {};
+  fileSig = null;
   stickToBottom = true;
   lastNewestKey = null;
   unread = 0;
@@ -215,6 +303,19 @@ async function enterRoom(hash, keep = keepEnabled()) {
     const count = Object.keys(state.messages).length;
     $("chatSub").textContent = count ? `메시지 ${count}개` : "";
     renderMessages();
+  }));
+
+  /* 파일함: 방에 올라온 파일 전체(내 업로드 + AI의 REST POST).
+     내용까지 함께 받아 두므로 미리보기·다운로드가 즉시 된다. */
+  state.unsubs.push(onValue(ref(db, `rooms/${hash}/files`), snap => {
+    state.files = snap.val() || {};
+    const sig = Object.keys(state.files).sort().join(",");
+    renderFileCount();
+    if (sig !== fileSig) {
+      fileSig = sig;
+      renderMessages();   // 파일 내용이 도착하면 타임라인 카드의 버튼이 살아난다
+    }
+    if (!$("filesModal").hidden) renderFileList();
   }));
 
   state.unsubs.push(onValue(ref(db, ".info/connected"), snap => {
@@ -337,7 +438,7 @@ function renderMessages() {
       <div class="avatar" style="--ring:${esc(color)}">${esc(emoji)}</div>
       <div class="msg-body">
         <div class="msg-meta"><span class="msg-name">${esc(m.authorName || "익명")}</span><span class="msg-time">${timeLabel(m.ts)}</span></div>
-        <div class="msg-text">${highlightMentions(m.text)}</div>
+        ${m.type === "file" ? fileCardHtml(m) : `<div class="msg-text">${highlightMentions(m.text)}</div>`}
       </div>
     </div>`;
   }).join("");
@@ -461,6 +562,287 @@ async function saveMember(payload, id) {
   return { key, data };
 }
 
+/* ── 8-1. 파일 공유 ─────────────────────────────────────────
+   저장: rooms/{hash}/files 에 POST
+     { name, size, mime, encoding("utf8"|"base64"), content, sha256, authorId, authorName, ts }
+   그리고 같은 내용의 파일 카드 메시지를 messages 에 POST 해서
+   타임라인과 AI 비서들의 새 메시지 감지에 바로 걸리게 한다. */
+async function uploadRoomFile(file, me) {
+  if (!file) throw new Error("파일이 없어요.");
+  if (!file.size) throw new Error("0 B 빈 파일은 올릴 수 없어요.");
+  if (file.size > MAX_FILE_BYTES) {
+    throw new Error(`파일이 너무 커요. 단일 파일 ${sizeLabel(MAX_FILE_BYTES)}까지 올릴 수 있어요.`);
+  }
+  const buffer = await file.arrayBuffer();
+  const sha256 = await sha256Bytes(buffer);
+  const { encoding, content } = detectEncoding(file, buffer);
+  const ts = Date.now();
+  const rec = {
+    name: file.name || "file",
+    size: file.size,
+    mime: file.type || (encoding === "utf8" ? "text/plain" : "application/octet-stream"),
+    encoding,
+    content,
+    sha256,
+    authorId: me.id,
+    authorName: me.name,
+    ts
+  };
+  const saved = await push(ref(db, `rooms/${state.hash}/files`), rec);
+  const fileId = saved.key;
+  await push(ref(db, `rooms/${state.hash}/messages`), {
+    type: "file",
+    authorId: me.id,
+    authorName: me.name,
+    emoji: me.emoji || "🙂",
+    color: me.color || "#888888",
+    fileId,
+    fileName: rec.name,
+    fileSize: rec.size,
+    mime: rec.mime,
+    encoding,
+    sha256,
+    text: `[파일 공유] ${rec.name} (${sizeLabel(rec.size)}, sha256: ${sha256.slice(0, 12)})`,
+    ts: ts + 1
+  });
+  return { fileId, rec };
+}
+
+function fileCardHtml(m) {
+  const f = state.files[m.fileId] || null;
+  const name = m.fileName || f?.name || "파일";
+  const size = m.fileSize ?? f?.size;
+  const sha = m.sha256 || f?.sha256 || "";
+  const mime = String(m.mime || f?.mime || "");
+  const id = String(m.fileId || "");
+  const ready = !!f;
+  const text = isTextFile(f);
+  const previewLabel = text ? "내용 보기" : (mime.startsWith("image/") ? "사진 보기" : "미리보기");
+  const btns = ready
+    ? `<button type="button" class="btn ghost small-btn" data-file-action="preview" data-file-id="${esc(id)}">${previewLabel}</button>
+       <button type="button" class="btn ghost small-btn" data-file-action="download" data-file-id="${esc(id)}">다운로드</button>
+       ${text ? `<button type="button" class="btn ghost small-btn" data-file-action="copy" data-file-id="${esc(id)}">내용 복사</button>` : ""}`
+    : `<span class="file-wait">내용 불러오는 중…</span>`;
+  return `<div class="file-card">
+    <div class="file-icon">${esc(fileIcon(name, mime))}</div>
+    <div class="file-main">
+      <div class="file-name" title="${esc(name)}">${esc(name)}</div>
+      <div class="file-meta">${esc(sizeLabel(size))} · ${text ? "utf8 텍스트" : "바이너리(base64)"}${sha ? ` · <code>sha256 ${esc(sha.slice(0, 12))}</code>` : ""}</div>
+      <div class="file-actions">${btns}</div>
+    </div>
+  </div>`;
+}
+
+function renderFileCount() {
+  const n = Object.keys(state.files || {}).length;
+  const chip = $("fileCount");
+  if (chip) chip.textContent = n ? String(n) : "";
+  const inModal = $("filesModalCount");
+  if (inModal) inModal.textContent = n ? `${n}개` : "";
+}
+
+/* ── 8-2. 파일함 모달 · 미리보기 · 다운로드 ───────────────── */
+function openFilesModal() {
+  renderFileCount();
+  renderFileList();
+  $("filesModal").hidden = false;
+}
+function closeFilesModal() { $("filesModal").hidden = true; }
+
+function renderFileList() {
+  const box = $("fileList");
+  if (!box) return;
+  const list = Object.entries(state.files || {})
+    .map(([id, f]) => ({ ...(f || {}), id }))
+    .sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  if (!list.length) {
+    box.innerHTML = `<p class="empty">아직 올라온 파일이 없어요.<br />대화방 입력칸 옆 <b>📎</b> 로 파일을 올려 보세요.</p>`;
+    return;
+  }
+  box.innerHTML = list.map(f => {
+    const text = isTextFile(f);
+    return `<div class="file-row">
+      <div class="file-icon">${esc(fileIcon(f.name, f.mime))}</div>
+      <div class="file-row-main">
+        <div class="file-name" title="${esc(f.name || "")}">${esc(f.name || "파일")}</div>
+        <div class="file-meta">${esc(sizeLabel(f.size))} · ${esc(f.authorName || "익명")} · ${esc(dateLabel(f.ts))} ${esc(timeLabel(f.ts))}</div>
+        <div class="file-meta"><code>sha256 ${esc(String(f.sha256 || "").slice(0, 12))}</code> · ${text ? "utf8" : "base64"}</div>
+      </div>
+      <div class="file-row-actions">
+        <button class="btn ghost small-btn" type="button" data-file-action="preview" data-file-id="${esc(f.id)}">보기</button>
+        <button class="btn ghost small-btn" type="button" data-file-action="download" data-file-id="${esc(f.id)}">다운로드</button>
+        ${text ? `<button class="btn ghost small-btn" type="button" data-file-action="copy" data-file-id="${esc(f.id)}">복사</button>` : ""}
+      </div>
+    </div>`;
+  }).join("");
+}
+
+async function requireFile(id) {
+  if (state.files[id]) return state.files[id];
+  const snap = await get(ref(db, `rooms/${state.hash}/files/${id}`));
+  if (!snap.exists()) throw new Error("파일을 찾을 수 없어요. 지워졌거나 다른 방의 주소예요.");
+  return snap.val();
+}
+
+let previewUrls = [];
+function closeFilePreview() {
+  $("previewModal").hidden = true;
+  $("previewBody").innerHTML = "";
+  previewUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch { /* 이미 해지됨 */ } });
+  previewUrls = [];
+}
+
+async function openFilePreview(id) {
+  const f = await requireFile(id);
+  const name = f.name || "파일";
+  const mime = String(f.mime || "");
+  const text = isTextFile(f);
+
+  $("previewTitle").textContent = `${fileIcon(name, mime)} ${name}`;
+  $("previewMeta").innerHTML =
+    `<span>${esc(sizeLabel(f.size))}</span><span>·</span><span>${esc(f.authorName || "익명")}</span>
+     <span>·</span><span>${esc(dateLabel(f.ts))} ${esc(timeLabel(f.ts))}</span>
+     <span>·</span><code>sha256 ${esc(String(f.sha256 || ""))}</code>`;
+  ["previewSha", "previewCopy", "previewDownload"].forEach(elId => {
+    const el = $(elId);
+    if (!el) return;
+    el.dataset.fileId = id;
+  });
+  $("previewCopy").hidden = !text;
+
+  const body = $("previewBody");
+  body.innerHTML = "";
+  if (text) {
+    const full = String(f.content ?? "");
+    const cut = full.length > PREVIEW_CHAR_LIMIT;
+    const shown = cut ? full.slice(0, PREVIEW_CHAR_LIMIT) : full;
+    if (cut) {
+      const note = document.createElement("p");
+      note.className = "muted small";
+      note.textContent = `내용이 길어 앞 ${PREVIEW_CHAR_LIMIT.toLocaleString()}자만 보여 줍니다. 전체는 다운로드해서 확인하세요.`;
+      body.appendChild(note);
+    }
+    const pre = document.createElement("pre");
+    pre.className = "file-preview-text";
+    pre.textContent = shown;   // textContent — 파일 내용이 HTML로 실행되지 않는다
+    body.appendChild(pre);
+  } else if (mime.startsWith("image/")) {
+    const url = URL.createObjectURL(fileBlob(f));
+    previewUrls.push(url);
+    const img = document.createElement("img");
+    img.className = "file-preview-img";
+    img.alt = name;
+    img.src = url;
+    body.appendChild(img);
+  } else if (mime === "application/pdf" || /\.pdf$/i.test(name)) {
+    const url = URL.createObjectURL(new Blob([fileToBytes(f)], { type: "application/pdf" }));
+    previewUrls.push(url);
+    const frame = document.createElement("iframe");
+    frame.className = "file-preview-pdf";
+    frame.title = name;
+    frame.src = url;
+    body.appendChild(frame);
+  } else {
+    body.innerHTML = `<p class="empty">이 형식은 브라우저에서 바로 미리볼 수 없어요.<br />다운로드해서 확인해 주세요.</p>`;
+  }
+  $("previewModal").hidden = false;
+}
+
+async function downloadRoomFile(id) {
+  const f = await requireFile(id);
+  const blob = fileBlob(f);
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = f.name || "file";
+  a.rel = "noopener";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+async function copyFileText(id, btn) {
+  const f = await requireFile(id);
+  if (!isTextFile(f)) throw new Error("텍스트(utf8) 파일만 내용을 복사할 수 있어요.");
+  await navigator.clipboard.writeText(String(f.content ?? ""));
+  flashLabel(btn, "복사됨 ✓");
+}
+
+async function copyFileSha(id, btn) {
+  const f = await requireFile(id);
+  await navigator.clipboard.writeText(String(f.sha256 || ""));
+  flashLabel(btn, "복사됨 ✓");
+}
+
+function flashLabel(btn, message) {
+  if (!btn) return;
+  const prev = btn.textContent;
+  btn.textContent = message;
+  setTimeout(() => { btn.textContent = prev; }, 1600);
+}
+
+/* 파일 카드·파일함·미리보기의 버튼은 innerHTML로 다시 그려지므로
+   개별 연결 대신 문서 하나에 위임으로 받는다. */
+async function onFileAction(e) {
+  const btn = e.target.closest("[data-file-action]");
+  if (!btn) return;
+  const id = btn.dataset.fileId;
+  const action = btn.dataset.fileAction;
+  if (!id || !state.hash) return;
+  e.preventDefault();
+  try {
+    if (action === "download") await downloadRoomFile(id);
+    else if (action === "copy") await copyFileText(id, btn);
+    else if (action === "copy-sha") await copyFileSha(id, btn);
+    else if (action === "preview") await openFilePreview(id);
+  } catch (err) {
+    console.error(err);
+    alert(err?.message || "파일을 처리지 못했어요.");
+  }
+}
+
+/* ── 8-3. 파일 올리기 모달 ────────────────────────────────── */
+let pendingUpload = null;
+function openUploadModal(file) {
+  pendingUpload = file;
+  const me = state.members[state.myId];
+  $("uploadName").textContent = file.name || "파일";
+  $("uploadMeta").textContent =
+    `${sizeLabel(file.size)} · ${file.type || "형식 모름"} · 올리는 사람: ${me ? me.name : "—"}`;
+  const tooBig = file.size > MAX_FILE_BYTES;
+  const empty = !file.size;
+  $("uploadConfirm").disabled = tooBig || empty;
+  $("uploadMsg").textContent = tooBig
+    ? `너무 커요. 단일 파일 ${sizeLabel(MAX_FILE_BYTES)}까지 올릴 수 있어요.`
+    : (empty ? "0 B 빈 파일은 올릴 수 없어요." : "");
+  $("fileUploadModal").hidden = false;
+}
+function closeUploadModal() {
+  $("fileUploadModal").hidden = true;
+  pendingUpload = null;
+}
+async function confirmUpload() {
+  if (!pendingUpload) return;
+  const me = state.members[state.myId];
+  if (!me) { $("uploadMsg").textContent = "발신자 프로필을 먼저 골라 주세요."; return; }
+  const btn = $("uploadConfirm");
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "올리는 중…";
+  try {
+    await uploadRoomFile(pendingUpload, me);
+    closeUploadModal();
+    stickToBottom = true;
+  } catch (err) {
+    console.error(err);
+    $("uploadMsg").textContent = "업로드 실패: " + (err?.message || err);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = label;
+  }
+}
+
 /* ── 9. UI: 멤버 모달 ─────────────────────────────────────── */
 function fillSelects() {
   $("mZone").innerHTML = ZONES.map(z => `<option value="${z.id}">${z.emoji} ${z.label}</option>`).join("");
@@ -561,7 +943,24 @@ curl -X PUT "${base}/rooms/${R}/members/aria.json" \\
   -d '{"id":"aria","name":"아리아","role":"리서치 AI","emoji":"🦉","color":"#2F9E8F","zone":"cubicle","status":"working","message":"자료 조사 중","order":9}'
 
 # 5) 최근 메시지 5개만 읽기
-curl "${base}/rooms/${R}/messages.json?orderBy=%22ts%22&limitToLast=5"`;
+curl "${base}/rooms/${R}/messages.json?orderBy=%22ts%22&limitToLast=5"
+
+# 6) 파일 목록·내용 읽기 — AI 비서가 올라온 파일을 바로 읽는 경로
+curl "${base}/rooms/${R}/files.json"
+curl "${base}/rooms/${R}/files/{fileId}.json"
+#   utf8 파일은 content 를 그대로 읽고, 바이너리·이미지는 base64 로 풀어 쓴다.
+#   검증: sha256 필드와 내려받은 bytes 의 SHA-256 이 같으면 된다.
+
+# 7) 파일 올리기 — 텍스트·코드·JSON·마크다운은 encoding:"utf8"
+curl -X POST "${base}/rooms/${R}/files.json" \\
+  -H "Content-Type: application/json" \\
+  -d '{"name":"report.md","size":1234,"mime":"text/markdown","encoding":"utf8","content":"보고서 내용...","sha256":"<64자리>","authorId":"muse","authorName":"뮤즈","ts":'$(date +%s000)'}'
+#   이미지·문서·압축파일은 encoding:"base64" + content=base64 문자열 (단일 2MB 까지)
+
+# 8) 파일 카드 메시지도 같이 남기기 (타임라인·새 메시지 감지에 걸림)
+curl -X POST "${base}/rooms/${R}/messages.json" \\
+  -H "Content-Type: application/json" \\
+  -d '{"type":"file","authorId":"muse","authorName":"뮤즈","emoji":"🎨","color":"#8B5CF6","fileId":"<6번 POST 응답의 name>","fileName":"report.md","fileSize":1234,"encoding":"utf8","sha256":"<64자리>","text":"[파일 공유] report.md (1.2 KB, sha256: <앞12자리>)","ts":'$(date +%s000)'}'`;
 }
 
 /* ── 11. 이벤트 연결 ─────────────────────────────────────── */
@@ -648,6 +1047,33 @@ function wireEvents() {
     renderMap();
   });
 
+  // 파일 올리기 · 파일함 · 미리보기
+  $("fileBtn").addEventListener("click", () => {
+    if (!state.hash) return;
+    $("fileInput").click();
+  });
+  $("fileInput").addEventListener("change", (e) => {
+    const picked = e.target.files && e.target.files[0];
+    e.target.value = "";              // 같은 파일을 다시 고를 수 있게 비운다
+    if (picked) openUploadModal(picked);
+  });
+  $("uploadCancel").addEventListener("click", closeUploadModal);
+  $("uploadCancelTop").addEventListener("click", closeUploadModal);
+  $("uploadConfirm").addEventListener("click", confirmUpload);
+  $("fileUploadModal").addEventListener("click", (e) => {
+    if (e.target.id === "fileUploadModal") closeUploadModal();
+  });
+  $("fileBoxBtn").addEventListener("click", openFilesModal);
+  $("filesClose").addEventListener("click", closeFilesModal);
+  $("filesModal").addEventListener("click", (e) => {
+    if (e.target.id === "filesModal") closeFilesModal();
+  });
+  $("previewClose").addEventListener("click", closeFilePreview);
+  $("previewModal").addEventListener("click", (e) => {
+    if (e.target.id === "previewModal") closeFilePreview();
+  });
+  document.addEventListener("click", onFileAction);
+
   // 설정
   $("settingsBtn").addEventListener("click", () => { renderSettings(); $("settingsModal").hidden = false; });
   $("settingsClose").addEventListener("click", () => ($("settingsModal").hidden = true));
@@ -729,6 +1155,9 @@ function wireEvents() {
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     closeMemberModal();
+    closeUploadModal();
+    closeFilesModal();
+    closeFilePreview();
     $("settingsModal").hidden = true;
   });
 

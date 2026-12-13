@@ -264,6 +264,62 @@ input[type="color"]{padding:.2rem;height:2.6rem;cursor:pointer}
 .inline-form{display:flex;gap:.45rem}
 .inline-form input{flex:1}
 
+/* ─────────── 파일 공유 ─────────── */
+.filebox-btn{margin-left:.5rem;flex:0 0 auto;font-size:.78rem;padding:.35rem .6rem;border:1px solid var(--line);background:#fff}
+.filebox-btn:hover{background:#fdf1e9;border-color:#f0c9b8}
+.file-count{
+  display:inline-grid;place-items:center;min-width:1.1rem;height:1.1rem;padding:0 .28rem;margin-left:.25rem;
+  border-radius:999px;background:var(--accent-soft);color:#b33c14;font-size:.66rem;font-weight:900;
+}
+.file-count:empty{display:none}
+.composer-file{font-size:1.02rem;line-height:1;padding:.5rem .45rem;flex:0 0 auto}
+/* 타임라인 파일 카드 */
+.file-card{
+  display:flex;gap:.55rem;align-items:flex-start;max-width:22rem;
+  background:#f7f2ea;border:1px solid #efe7db;border-radius:4px 12px 12px 12px;padding:.55rem .65rem;
+}
+.msg.mine .file-card{background:#fdece5;border-color:#f7d8cb;border-radius:12px 4px 12px 12px;margin-left:auto;text-align:left}
+.file-icon{font-size:1.35rem;line-height:1.1;flex:0 0 auto}
+.file-main,.file-row-main{min-width:0;flex:1 1 auto}
+.file-name{font-size:.85rem;font-weight:800;word-break:break-all}
+.file-meta{font-size:.68rem;color:#8b837a;margin-top:.12rem;line-height:1.5;word-break:break-word}
+.file-meta code{font-size:.66rem;background:#efe7db;padding:.02rem .25rem;border-radius:4px}
+.file-actions{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.4rem}
+.file-actions .btn{border:1px solid var(--line);background:#fff;font-size:.71rem;padding:.26rem .5rem}
+.file-actions .btn:hover{background:#fffdfa;border-color:#f0c9b8}
+.file-wait{font-size:.7rem;color:#a9a19a}
+/* 파일함 목록 */
+.file-list{
+  display:flex;flex-direction:column;max-height:50dvh;overflow:auto;margin-top:.5rem;
+  border:1px solid var(--line);border-radius:12px;background:#fff;
+}
+.file-row{display:flex;gap:.55rem;align-items:center;padding:.55rem .6rem;border-bottom:1px solid #f2ece2}
+.file-row:last-child{border-bottom:none}
+.file-row:hover{background:#fffdfa}
+.file-row-actions{display:flex;gap:.25rem;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end}
+.file-row-actions .btn{border:1px solid var(--line);background:#fff;font-size:.7rem;padding:.26rem .45rem}
+.file-row-actions .btn:hover{background:#fdf1e9;border-color:#f0c9b8}
+/* 안내·경고 */
+.file-warn{
+  font-size:.72rem;line-height:1.55;color:#a05a2c;background:#fdf6ec;border:1px solid #f0dfc5;
+  border-radius:10px;padding:.5rem .65rem;margin:.2rem 0 .4rem;
+}
+.file-warn b{color:#8a4a20}
+.upload-summary{margin:.2rem 0 .5rem;background:#f9f5ee;border:1px solid var(--line);border-radius:12px;padding:.6rem .75rem}
+.upload-name{font-size:.92rem;font-weight:900;word-break:break-all}
+.upload-meta{font-size:.74rem;color:var(--ink-soft);margin-top:.22rem;word-break:break-word}
+/* 미리보기 */
+.file-preview-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;font-size:.72rem;color:var(--ink-soft);line-height:1.5}
+.file-preview-meta code{background:#f4efe7;border-radius:5px;padding:.05rem .3rem;word-break:break-all;font-size:.66rem}
+.file-preview-text{
+  font-size:.75rem;line-height:1.5;background:#2f2b28;color:#f2eee7;border-radius:11px;
+  padding:.7rem .8rem;margin:.5rem 0 0;max-height:58dvh;overflow:auto;
+  white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.file-preview-img{display:block;max-width:100%;height:auto;border-radius:10px;margin:.6rem auto 0;border:1px solid var(--line)}
+.file-preview-pdf{width:100%;height:62dvh;border:1px solid var(--line);border-radius:10px;margin-top:.5rem;background:#fff}
+.empty{font-size:.8rem;color:var(--ink-soft);text-align:center;padding:1.2rem .8rem;margin:0;line-height:1.6}
+
 /* ─────────── 반응형 ─────────── */
 @media (max-width:900px){
   .layout{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr);padding:.7rem}
@@ -287,6 +343,10 @@ input[type="color"]{padding:.2rem;height:2.6rem;cursor:pointer}
   .legend{gap:.45rem;padding:.5rem .8rem 0;font-size:.64rem}
   .map-tip{font-size:.65rem;margin:.4rem .7rem 0}
   .panel-head{padding:.7rem .8rem .5rem}
+  .filebox-btn{font-size:.72rem;padding:.3rem .45rem}
+  .file-card{max-width:100%}
+  .file-row{flex-wrap:wrap}
+  .file-row-actions{width:100%;justify-content:flex-start}
 }
 @media (min-width:901px) and (max-height:640px){
   .map-tip{display:none}
@@ -298,5 +358,6 @@ input[type="color"]{padding:.2rem;height:2.6rem;cursor:pointer}
   .composer{gap:.3rem;padding:.55rem .6rem}
   .composer-profile{width:5.4rem;font-size:.72rem}
   .composer-input{font-size:.84rem}
+  .composer-file{padding:.42rem .3rem;font-size:.92rem}
   .map-tip{display:none}
 }

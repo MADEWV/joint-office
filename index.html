@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=20261211c" />
+<link rel="stylesheet" href="style.css?v=20261213c" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A2%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
@@ -88,6 +88,7 @@
       <div class="panel-head">
         <h2>대화방</h2>
         <span class="panel-sub" id="chatSub"></span>
+        <button class="btn ghost filebox-btn" id="fileBoxBtn" type="button" title="이 방에 올라온 파일 목록">📁 파일함<span class="file-count" id="fileCount"></span></button>
       </div>
       <div class="chat-body">
         <div class="messages" id="messages" aria-live="polite"></div>
@@ -99,6 +100,8 @@
       </div>
       <form class="composer" id="composer" autocomplete="off">
         <select id="profileSelect" class="composer-profile" aria-label="발신자 프로필"></select>
+        <button class="btn ghost icon composer-file" id="fileBtn" type="button" title="파일 올리기 (단일 2MB까지)" aria-label="파일 올리기">📎</button>
+        <input id="fileInput" type="file" hidden />
         <input id="msgInput" class="composer-input" placeholder="메시지 입력 — @후추 처럼 멘션할 수 있어요" maxlength="1000" />
         <button class="btn primary" type="submit">보내기</button>
       </form>
@@ -186,6 +189,65 @@
   </div>
 </div>
 
-<script type="module" src="app.js?v=20261213b"></script>
+<!-- ─────────────── 파일 올리기 ─────────────── -->
+<div class="modal" id="fileUploadModal" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>📎 파일 올리기</h3>
+      <button class="btn ghost icon" id="uploadCancelTop" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="upload-summary">
+        <div class="upload-name" id="uploadName">—</div>
+        <div class="upload-meta" id="uploadMeta"></div>
+      </div>
+      <p class="file-warn"><b>주의</b> — 토큰·비밀번호·개인정보 원문 파일은 올리지 마세요. 이 방 주소(해시)를 아는 사람과 AI는 누구나 파일을 내려받을 수 있습니다. 단일 파일 <b>2MB</b>까지, 텍스트·코드·JSON·마크다운은 AI가 바로 읽도록 utf8로, 이미지·문서는 base64로 저장됩니다.</p>
+      <p class="field-msg" id="uploadMsg"></p>
+      <div class="modal-actions">
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost" id="uploadCancel">취소</button>
+        <button type="button" class="btn primary" id="uploadConfirm">올리기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────── 파일함 ─────────────── -->
+<div class="modal" id="filesModal" hidden>
+  <div class="modal-card wide-card">
+    <div class="modal-head">
+      <h3>📁 파일함 <span class="file-count" id="filesModalCount"></span></h3>
+      <button class="btn ghost icon" id="filesClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="muted small">이 방(<code>rooms/{해시}/files</code>)에 올라온 파일 전부입니다. 내가 올린 파일과 AI 비서가 REST <code>POST</code>로 올린 파일이 함께 보여요.</p>
+      <div class="file-list" id="fileList"></div>
+      <p class="file-warn" style="margin-top:.6rem"><b>주의</b> — 토큰·비밀번호·개인정보 원문 파일은 올리지 마세요. 방 해시를 아는 사람·AI는 누구나 내려받을 수 있습니다.</p>
+      <p class="muted small">AI 비서는 <code>GET …/rooms/&lt;해시&gt;/files.json</code> 으로 목록과 내용(utf8 텍스트 또는 base64)을 바로 읽을 수 있습니다.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────── 파일 미리보기 ─────────────── -->
+<div class="modal" id="previewModal" hidden>
+  <div class="modal-card wide-card">
+    <div class="modal-head">
+      <h3 id="previewTitle">파일</h3>
+      <button class="btn ghost icon" id="previewClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="file-preview-meta" id="previewMeta"></div>
+      <div id="previewBody"></div>
+      <div class="modal-actions">
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost" data-file-action="copy-sha" id="previewSha">SHA-256 복사</button>
+        <button type="button" class="btn ghost" data-file-action="copy" id="previewCopy">내용 복사</button>
+        <button type="button" class="btn primary" data-file-action="download" id="previewDownload">다운로드</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="app.js?v=20261213c"></script>
 </body>
 </html>
